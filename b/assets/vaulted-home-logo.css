@@ -1397,3 +1397,217 @@
 @media(max-width:600px){.vaulted-browser-toolbar>.vaulted-urlbar{position:relative!important;left:auto!important;top:auto!important;transform:none!important;flex:1 1 0!important;width:0!important;max-width:none!important}.vaulted-browser-toolbar>.vaulted-toolbar-right{margin-left:0!important}}
 @media(prefers-reduced-motion:reduce){.vaulted-browser-toolbar>.vaulted-urlbar{transition:none!important}}
 @media(min-width:601px){.vaulted-urlbar>.top-full{width:max(100%,360px);max-width:calc(100vw - 24px);left:50%;right:auto;translate:-50% 0}}
+
+
+/* V2 interface system: graphite browser chrome, paper-like navigation, focused home. */
+.glass-shell.vaulted-topnav-shell {
+  background: #09090d !important;
+  color: #f2f1f5 !important;
+  isolation: isolate !important;
+}
+.vaulted-browser-toolbar {
+  position: relative !important;
+  box-sizing: border-box !important;
+  min-height: 54px !important;
+  padding: 0 14px !important;
+  gap: 8px !important;
+  background: #111116 !important;
+  border-bottom: 1px solid #ffffff12 !important;
+  box-shadow: 0 1px 0 #0008 !important;
+}
+.vaulted-browser-toolbar :is(button, a, [role=button]) {
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, transform .16s ease !important;
+}
+.vaulted-browser-toolbar :is(.vaulted-toolbar-sidebar-toggle, .vaulted-toolbar-home, .vaulted-toolbar-history button, .vaulted-toolbar-right button) {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  color: #b7b4c0 !important;
+}
+.vaulted-browser-toolbar :is(.vaulted-toolbar-sidebar-toggle, .vaulted-toolbar-home, .vaulted-toolbar-history button, .vaulted-toolbar-right button):hover {
+  background: #ffffff0b !important;
+  border-color: #ffffff12 !important;
+  color: #fff !important;
+}
+.vaulted-browser-toolbar > .vaulted-urlbar {
+  height: 38px !important;
+  border: 1px solid #ffffff17 !important;
+  border-radius: 12px !important;
+  background: #08080b !important;
+  box-shadow: inset 0 1px 2px #0008 !important;
+  color: #efedf3 !important;
+}
+.vaulted-browser-toolbar > .vaulted-urlbar:focus-within {
+  border-color: #ad99ff88 !important;
+  box-shadow: 0 0 0 3px #ad99ff18, inset 0 1px 2px #0008 !important;
+}
+.glass-shell.vaulted-topnav-shell > .vaulted-topnav {
+  box-sizing: border-box !important;
+  width: 248px !important;
+  min-width: 248px !important;
+  max-width: 248px !important;
+  padding: 18px 14px 16px !important;
+  gap: 10px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: #101015 !important;
+  border-right: 1px solid #ffffff10 !important;
+  box-shadow: 5px 0 22px #0002 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.vaulted-topnav .vaulted-side-shortcuts {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: 58px !important;
+  gap: 8px !important;
+  padding: 0 0 14px !important;
+  border-bottom: 1px solid #ffffff12 !important;
+}
+.vaulted-topnav .vaulted-side-shortcuts > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  border: 1px solid #ffffff0c !important;
+  border-radius: 14px !important;
+  background: #17171e !important;
+}
+.vaulted-topnav .vaulted-side-shortcuts > button:hover {
+  transform: translateY(-2px) !important;
+  border-color: #b49cff55 !important;
+  background: #1d1b27 !important;
+}
+.vaulted-topnav > .vaulted-sidebar-tabs {
+  gap: 5px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 2px 0 8px !important;
+  border: 0 !important;
+}
+.vaulted-topnav .vaulted-sidebar-heading {
+  padding: 0 8px 4px !important;
+  color: #85818f !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .11em !important;
+  text-transform: uppercase !important;
+}
+.vaulted-topnav .vaulted-sidebar-tab {
+  min-height: 38px !important;
+  padding: 0 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #c5c1cc !important;
+}
+.vaulted-topnav .vaulted-sidebar-tab:hover {
+  background: #ffffff08 !important;
+  color: #fff !important;
+}
+.vaulted-topnav .vaulted-sidebar-tab.is-active {
+  border-color: #ffffff13 !important;
+  background: #1c1b23 !important;
+  color: #fff !important;
+  box-shadow: inset 2px 0 #ad99ff !important;
+}
+.vaulted-topnav > div[data-category] {
+  gap: 3px !important;
+  margin: 2px 0 0 !important;
+  padding: 12px 0 0 !important;
+  border-top: 1px solid #ffffff12 !important;
+}
+.vaulted-topnav > div[data-category]::after {
+  position: static !important;
+  transform: none !important;
+  align-self: flex-start !important;
+  padding: 0 8px 6px !important;
+  color: #777381 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+}
+.vaulted-topnav .vaulted-nav-item > button {
+  position: relative !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 0 10px !important;
+  gap: 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #bcb8c4 !important;
+  text-shadow: none !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+}
+.vaulted-topnav .vaulted-nav-item > button:hover {
+  background: #ffffff08 !important;
+  color: #fff !important;
+}
+.vaulted-topnav .vaulted-nav-item > button[aria-current=page],
+.vaulted-topnav .vaulted-nav-item > button[aria-pressed=true] {
+  border-color: #b39bff28 !important;
+  background: #ad99ff12 !important;
+  color: #e5dcff !important;
+}
+.vaulted-topnav .vaulted-nav-item > button > svg { width: 17px !important; height: 17px !important; opacity: .86; }
+.vaulted-topnav .vaulted-nav-group-divider { display: none !important; }
+.vaulted-topnav .vaulted-sidebar-collapse {
+  height: 34px !important;
+  margin: 4px 0 0 !important;
+  padding: 0 10px !important;
+  border: 1px solid #ffffff10 !important;
+  border-radius: 10px !important;
+  background: #15151b !important;
+  color: #aaa6b2 !important;
+}
+.vaulted-topnav .vaulted-sidebar-collapse:hover { background: #1c1b23 !important; color: #fff !important; }
+.home-page .home-hero { gap: 0 !important; }
+.home-page .home-title { margin-bottom: 22px !important; }
+.home-page .home-search {
+  width: min(620px, calc(100vw - 40px)) !important;
+  min-height: 58px !important;
+  border: 1px solid #ffffff24 !important;
+  border-radius: 16px !important;
+  background: #111116d9 !important;
+  box-shadow: 0 14px 38px #0005, inset 0 1px #ffffff0a !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+.home-page .home-search:focus-within {
+  border-color: #ad99ff88 !important;
+  box-shadow: 0 0 0 4px #ad99ff18, 0 16px 42px #0006 !important;
+}
+.home-page .home-feature-links button {
+  border: 1px solid #ffffff16 !important;
+  border-radius: 10px !important;
+  background: #111116c9 !important;
+  color: #e4e0ea !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+.home-page .home-feature-links button:hover {
+  border-color: #ad99ff72 !important;
+  background: #201c2b !important;
+  transform: translateY(-2px) !important;
+}
+@media (max-width: 700px) {
+  .glass-shell.vaulted-topnav-shell > .vaulted-topnav {
+    width: 100% !important; min-width: 0 !important; max-width: none !important;
+    border-right: 0 !important; border-top: 1px solid #ffffff12 !important;
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom)) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vaulted-topnav .vaulted-side-shortcuts > button,
+  .vaulted-browser-toolbar :is(button, a, [role=button]),
+  .home-page .home-feature-links button { transition: none !important; }
+}
