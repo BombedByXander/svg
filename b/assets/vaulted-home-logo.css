@@ -1611,3 +1611,221 @@
   .vaulted-browser-toolbar :is(button, a, [role=button]),
   .home-page .home-feature-links button { transition: none !important; }
 }
+
+
+/* Per-view redesign: keep one shell, give each working area its own surface and rhythm. */
+.glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1 {
+  min-width: 0 !important;
+  background: #0b0b10 !important;
+  color: #f1eff5 !important;
+}
+.glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1 > .min-h-0,
+.glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1 > .flex-1 {
+  min-width: 0 !important;
+}
+.vault-games-library {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: clamp(22px,3.5vw,48px) clamp(22px,4vw,64px) 48px !important;
+  color: #f2eff7 !important;
+}
+.vault-games-library.games-page { --view-accent: #b3a0ff; }
+.vault-games-library.apps-page { --view-accent: #83d9c2; }
+.vault-games-library .vault-games-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(190px, .65fr) minmax(260px, 1.35fr) !important;
+  align-items: end !important;
+  gap: 20px 36px !important;
+  margin: 0 0 22px !important;
+  padding: 0 0 22px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #ffffff1a !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.vault-games-library .vault-games-title {
+  color: #f7f4fa !important;
+  font-size: clamp(30px,4vw,46px) !important;
+  line-height: .98 !important;
+  letter-spacing: -.055em !important;
+  font-weight: 650 !important;
+}
+.vault-games-library .vault-games-title::after {
+  content: none !important;
+}
+.vault-games-library .vault-games-search-shell {
+  height: 44px !important;
+  border: 1px solid #ffffff1c !important;
+  border-radius: 9px !important;
+  background: #121218 !important;
+  box-shadow: none !important;
+}
+.vault-games-library .vault-games-search-shell:focus-within {
+  border-color: color-mix(in srgb,var(--view-accent) 75%,white 25%) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--view-accent) 13%,transparent) !important;
+}
+.vault-games-library .vault-games-tabs {
+  display: flex !important;
+  gap: 4px !important;
+  margin: 0 0 20px !important;
+  padding: 0 0 10px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #ffffff14 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.vault-games-library .vault-games-tabs button {
+  height: 34px !important;
+  padding: 0 13px !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  color: #a9a4b2 !important;
+  background: transparent !important;
+  font-size: 12px !important;
+}
+.vault-games-library .vault-games-tabs button[aria-selected=true],
+.vault-games-library .vault-games-tabs button[aria-pressed=true] {
+  color: #f7f4fa !important;
+  background: #ffffff0c !important;
+  border-color: #ffffff16 !important;
+}
+.vault-games-library .vault-games-grid {
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,176px),1fr)) !important;
+  gap: 15px !important;
+}
+.vault-games-library .vault-game-card {
+  border: 1px solid #ffffff18 !important;
+  border-radius: 10px !important;
+  background: #111116 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.vault-games-library .vault-game-card:hover,
+.vault-games-library .vault-game-card:focus-visible {
+  transform: translateY(-3px) !important;
+  border-color: color-mix(in srgb,var(--view-accent) 65%,#ffffff 35%) !important;
+  box-shadow: 0 10px 25px #0005 !important;
+}
+.vault-games-library .vault-game-card-overlay {
+  background: linear-gradient(180deg,transparent 42%,#08080ceb 100%) !important;
+}
+.vault-games-library .vault-game-card-title p {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em !important;
+}
+.vault-games-library .vaulted-card-action {
+  width: 32px !important;
+  height: 32px !important;
+  border: 1px solid #ffffff1e !important;
+  border-radius: 9px !important;
+  background: #111116ed !important;
+  box-shadow: none !important;
+}
+.apps-page .vault-game-card { border-radius: 14px !important; }
+.apps-page .vault-game-card:hover { border-color: #83d9c2 !important; }
+.vaulted-ai {
+  background: #0b0b10 !important;
+  padding: clamp(20px,4vw,52px) !important;
+  gap: 18px !important;
+}
+.vaulted-ai-header {
+  padding-bottom: 18px !important;
+  border-bottom-color: #ffffff18 !important;
+}
+.vaulted-ai-header h1 { font-size: 25px !important; letter-spacing: -.04em !important; }
+.vaulted-ai-empty { gap: 12px !important; }
+.vaulted-ai-mark { border: 1px solid #b3a0ff35 !important; border-radius: 13px !important; background: #b3a0ff0d !important; color: #c7baff !important; }
+.vaulted-ai-composer {
+  border-radius: 12px !important;
+  border-color: #ffffff20 !important;
+  background: #14141b !important;
+  box-shadow: 0 8px 28px #0004 !important;
+}
+.vaulted-ai-send { border-radius: 9px !important; background: #b3a0ff !important; color: #13111a !important; }
+.members-directory { background: #0b0b10 !important; }
+.members-directory-content { max-width: 1500px !important; padding-top: 30px !important; }
+.members-directory-header {
+  border: 1px solid #ffffff18 !important;
+  border-radius: 12px !important;
+  background: #121218 !important;
+  box-shadow: none !important;
+}
+.members-directory-card {
+  border-radius: 11px !important;
+  border-color: #ffffff18 !important;
+  background: #121218 !important;
+  box-shadow: none !important;
+  transition: border-color .18s ease,transform .18s ease !important;
+}
+.members-directory-card:hover { transform: translateY(-3px) !important; border-color: #b3a0ff66 !important; }
+.appearance-section {
+  border: 1px solid #ffffff16 !important;
+  border-radius: 11px !important;
+  background: #121218 !important;
+  box-shadow: none !important;
+}
+.appearance-section-summary { font-size: 15px !important; letter-spacing: -.015em !important; }
+.profile-card,.profile-preview-shell {
+  border: 1px solid #ffffff18 !important;
+  border-radius: 13px !important;
+  background: #121218 !important;
+  box-shadow: 0 18px 48px #0003 !important;
+}
+.vaulted-cloak-preview-tab {
+  border: 1px solid #ffffff19 !important;
+  border-radius: 9px !important;
+  background: #17171e !important;
+}
+.vaulted-cloak-confirm-row button,
+.vaulted-ai-composer button,
+.vault-games-library button:not(.vault-game-card button) {
+  transition: transform .15s ease,border-color .15s ease,background-color .15s ease !important;
+}
+:is(.vault-games-library,.members-directory,.vaulted-ai,.profile-preview-shell,.appearance-section) :is(input,textarea,select) {
+  border-radius: 8px !important;
+  border-color: #ffffff22 !important;
+  background: #101015 !important;
+}
+:focus-visible { outline-color: #b3a0ff !important; outline-offset: 2px !important; }
+@media (max-width: 700px) {
+  .vault-games-library { padding: 20px 14px 32px !important; }
+  .vault-games-library .vault-games-toolbar { grid-template-columns: minmax(0,1fr) !important; gap: 14px !important; }
+  .vault-games-library .vault-games-grid { grid-template-columns: repeat(auto-fill,minmax(min(42vw,170px),1fr)) !important; gap: 10px !important; }
+}
+
+
+/* Shared finish for route views without a dedicated card system. */
+.vaulted-topnav-shell > .flex.flex-col.flex-1 :is(h1,h2,h3) {
+  color: var(--bright-text) !important;
+  letter-spacing: -.035em !important;
+}
+.vaulted-topnav-shell > .flex.flex-col.flex-1 :is(input,textarea,select) {
+  color: var(--bright-text) !important;
+  border: 1px solid color-mix(in srgb,var(--bright-text) 15%,transparent) !important;
+  border-radius: 9px !important;
+  background: color-mix(in srgb,var(--bg-1-base,#121218) 88%,transparent) !important;
+  transition: border-color .16s ease,box-shadow .16s ease !important;
+}
+.vaulted-topnav-shell > .flex.flex-col.flex-1 :is(input,textarea,select):focus {
+  border-color: color-mix(in srgb,var(--accent) 58%,white 42%) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent) !important;
+  outline: 0 !important;
+}
+.vaulted-topnav-shell > .flex.flex-col.flex-1 :is(button,[role=button]) {
+  transition: border-color .16s ease,background-color .16s ease,color .16s ease,transform .16s ease !important;
+}
+.vaulted-topnav-shell > .flex.flex-col.flex-1 :is(button,[role=button]):active {
+  transform: scale(.985);
+}
+.vaulted-topnav-shell > .flex.flex-col.flex-1 :is(.rounded-xl,.rounded-2xl,.rounded-3xl) {
+  border-radius: 11px !important;
+}
+.vaulted-topnav-shell > .flex.flex-col.flex-1 :is(.border,.border-b,.border-t) {
+  border-color: color-mix(in srgb,var(--bright-text) 12%,transparent) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vaulted-topnav-shell > .flex.flex-col.flex-1 :is(button,[role=button],input,textarea,select) { transition: none !important; }
+}
