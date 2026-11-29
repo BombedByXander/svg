@@ -47,9 +47,14 @@
         }
       };
       const buildSprites = () => {
-        sprites = Array.from({ length: 3 }, () => ({ x: random() * width, y: Math.max(height * .12, 40) + random() * height * .42,
-          dir: random() < .5 ? 1 : -1, vx: 22 + random() * 28, type: random() < .5 ? 0 : 1,
-          color: random() < .5 ? 1 : 2, phase: random() * 10, flap: 1.4 + random() * .9 }));
+        sprites = Array.from({ length: 8 }, (_, i) => ({
+          // Evenly distribute the first wave so the aliens are visible at startup.
+          x: width * (i + .5) / 8,
+          y: Math.max(height * .12, 40) + height * (.12 + random() * .38),
+          dir: random() < .5 ? 1 : -1, vx: 34 + random() * 34, scale: 1.2 + random() * .32,
+          type: random() < .5 ? 0 : 1, color: random() < .5 ? 1 : 2,
+          phase: random() * 10, flap: 1.4 + random() * .9
+        }));
       };
       const resize = () => {
         const box = this.getBoundingClientRect(); width = Math.max(1, box.width); height = Math.max(1, box.height);
@@ -92,7 +97,7 @@
           } else block(x, y, P, color, alpha);
         }
         for (const s of sprites) {
-          const frames = SPRITES[s.type], blockSize = P * 2;
+          const frames = SPRITES[s.type], blockSize = P * 2 * s.scale;
           if (!frozen) {
             s.x += s.vx * s.dir * speed * dt;
             if (s.dir === 1 && s.x > width + 80 || s.dir === -1 && s.x < -80) {
@@ -102,8 +107,15 @@
             }
           }
           const rows = frames[frozen ? 0 : Math.floor(s.phase + t * s.flap) % frames.length];
-          ctx.fillStyle = `rgba(${palette[s.color][0]},${palette[s.color][1]},${palette[s.color][2]},.85)`;
           const x0 = Math.round(s.x / P) * P, y0 = Math.round(s.y / P) * P;
+          const color = palette[s.color];
+          const halo = ctx.createRadialGradient(x0 + rows[0].length * blockSize / 2, y0 + rows.length * blockSize / 2, 0,
+            x0 + rows[0].length * blockSize / 2, y0 + rows.length * blockSize / 2, 58 * s.scale);
+          halo.addColorStop(0, `rgba(${color[0]},${color[1]},${color[2]},.24)`);
+          halo.addColorStop(1, `rgba(${color[0]},${color[1]},${color[2]},0)`);
+          ctx.fillStyle = halo;
+          ctx.fillRect(x0 - 58 * s.scale, y0 - 58 * s.scale, rows[0].length * blockSize + 116 * s.scale, rows.length * blockSize + 116 * s.scale);
+          ctx.fillStyle = `rgba(${color[0]},${color[1]},${color[2]},1)`;
           for (let r = 0; r < rows.length; r++) for (let c = 0; c < rows[r].length; c++) if (rows[r][c] === "#") ctx.fillRect(x0 + c * blockSize, y0 + r * blockSize, blockSize, blockSize);
         }
         ctx.globalCompositeOperation = "source-over";
