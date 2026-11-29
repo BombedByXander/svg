@@ -2319,3 +2319,21 @@
 
 /* Pinned shortcuts are removed from the sidebar. */
 .vaulted-topnav .vaulted-side-shortcuts { display: none !important; }
+
+
+/* Render the Vaulted wordmark through the React Bits glass mask. */
+.home-page .home-title { position: relative !important; isolation: isolate !important; }
+.home-page .home-title > .vaulted-logo-glass-host {
+  position: absolute !important; inset: 0 !important; z-index: 3 !important;
+  width: 100% !important; height: 100% !important; overflow: visible !important;
+  pointer-events: none !important;
+}
+.home-page .vaulted-logo-glass-host > .glass-surface {
+  position: absolute !important; inset: 0 !important; width: 100% !important;
+  height: 100% !important; border-radius: 0 !important; overflow: visible !important;
+  pointer-events: none !important;
+}
+.home-page .vaulted-logo-glass-host .glass-surface__canvas {
+  filter: invert(1) saturate(1.2) !important;
+}
+.home-page .vaulted-logo-glass-host .glass-surface__content { padding: 0 !important; }
