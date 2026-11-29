@@ -2316,3 +2316,6 @@
   .home-page .home-title { font-size: clamp(44px,12vw,68px) !important; }
   .home-page .home-search.electric-search-border { width: calc(100% - 12px) !important; margin-top: 24px !important; }
 }
+
+/* Pinned shortcuts are removed from the sidebar. */
+.vaulted-topnav .vaulted-side-shortcuts { display: none !important; }
