@@ -1,113 +1,200 @@
-const auroraColors = [
-  [0.12, "#5c7cff"], [0.33, "#35cd76"], [0.48, "#00c8c1"],
-  [0.69, "#ff6b9a"], [0.88, "#ffb35c"]
-];
+(() => {
+  const colors = ["#5df4d1", "#27c7aa", "#b8ff68", "#6fb7ff", "#d98dff", "#ff8fbd"];
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
-// Paint the light once. Each frame bends narrow slices of this curtain.
-function paintCurtain(stops) {
-  const texture = document.createElement("canvas");
-  texture.width = 800;
-  texture.height = 200;
-  const brush = texture.getContext("2d");
-  const colors = brush.createLinearGradient(0, 0, 800, 0);
-  for (const [offset, color] of auroraColors) colors.addColorStop(offset, color);
-  brush.fillStyle = colors;
-  brush.fillRect(0, 0, 800, 200);
+  class VaultedAurora extends HTMLElement {
+    connectedCallback() {
+      this.stop();
+      const canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.style.cssText = "display:block;width:100%;height:100%;";
+      this.replaceChildren(canvas);
 
-  // A narrow luminous hem beneath tall, translucent shafts of light.
-  const veil = brush.createLinearGradient(0, 0, 0, 200);
-  for (const [offset, alpha] of stops) {
-    veil.addColorStop(offset, "rgba(255,255,255," + alpha + ")");
-  }
-  brush.globalCompositeOperation = "destination-in";
-  brush.fillStyle = veil;
-  brush.fillRect(0, 0, 800, 200);
-  return texture;
-}
-
-class VaultedAurora extends HTMLElement {
-  connectedCallback() {
-    const canvas = document.createElement("canvas");
-    canvas.width = 800;
-    canvas.height = 300;
-    canvas.style.cssText = "display:block;width:100%;height:100%";
-    this.replaceChildren(canvas);
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const curtain = paintCurtain([[0, 0], [.19, .04], [.42, .18],
-    [.59, .44], [.67, .86], [.69, .98], [.73, .42], [.86, .17], [1, 0]]);
-    const glow = paintCurtain([[0, 0], [.12, .4], [.42, .46], [1, .25]]);
-    const grain = Array.from({ length: 400 }, () => Math.random());
-    const phase = Math.random() * 100;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const randomPush = () => (Math.random() - 0.5) * (Math.random() < 0.3 ? 1200 : 480);
-    const makePatches = () => Array.from({ length: 11 }, () => ({
-      height: 65 + Math.random() * 70,
-      speed: (Math.random() - 0.5) * 90,
-      push: randomPush(),
-      nextPush: Math.random() * 600
-    }));
-    const front = makePatches(), back = makePatches(), lower = makePatches();
-    let previous = performance.now();
-    const draw = time => {
-      const dt = Math.min((time - previous) / 1000, 0.05);
-      previous = time;
-      const advance = patches => patches.map(patch => {
-        patch.nextPush -= dt * 1000;
-        if (patch.nextPush <= 0) {
-          patch.push = randomPush();
-          patch.nextPush = 180 + Math.random() * 760;
+      const context = canvas.getContext("2d", { alpha: true, desynchronized: true });
+      if (!context) return;
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const field = [
+        { x: .22, y: .56, spin: 1, radius: .29, tint: 0 },
+        { x: .58, y: .39, spin: -1, radius: .25, tint: 3 },
+        { x: .84, y: .64, spin: 1, radius: .3, tint: 4 }
+      ];
+      let width = 1, height = 1, scale = 1, particles = [], stars = [];
+      let frame = 0, lastFrame = 0, elapsed = 0, running = true;
+      const random = Math.random;
+      const makeParticle = (seed = false) => {
+        const x = random() * width, y = random() * height;
+        return { x, y, history: Array.from({ length: 8 }, () => ({ x, y })),
+          speed: 16 + random() * 40, phase: random() * Math.PI * 2,
+          wobble: .5 + random() * 1.8, gustX: 0, gustY: 0, gustTargetX: 0, gustTargetY: 0,
+          gustTimer: random() * .8, hue: Math.floor(random() * colors.length),
+          life: seed ? random() * 1 : .35 + random() * .65 };
+      };
+      const resize = () => {
+        const rect = this.getBoundingClientRect();
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        scale = Math.min(window.devicePixelRatio || 1, 1.35);
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        context.setTransform(scale, 0, 0, scale, 0, 0);
+        const count = clamp(Math.round(width * height / 5000), 150, 310);
+        particles = Array.from({ length: count }, () => makeParticle(true));
+        stars = Array.from({ length: clamp(Math.round(width * height / 11000), 75, 190) }, () => ({
+          x: random() * width, y: random() * height, r: .35 + random() * .9,
+          a: .1 + random() * .34, p: random() * 8
+        }));
+        paint(0, true);
+      };
+      const paint = (time, staticFrame = false) => {
+        context.clearRect(0, 0, width, height);
+        context.globalCompositeOperation = "source-over";
+        for (const star of stars) {
+          const twinkle = staticFrame || motion.matches ? 1 : .72 + .28 * Math.sin(time * .0011 + star.p);
+          context.beginPath();
+          context.fillStyle = `rgba(206,242,221,${star.a * twinkle})`;
+          context.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+          context.fill();
         }
-        // Local gusts change direction while each fold still has momentum.
-        patch.speed += (patch.push + 7 * (100 - patch.height) - 2.3 * patch.speed) * dt;
-        patch.height += patch.speed * dt;
-        const displacement = 90 * Math.tanh((patch.height - 100) / 90);
-        return 100 + displacement * (reduced.matches ? 0.55 : 1);
-      });
-      const frontHeights = advance(front);
-      const backHeights = advance(back);
-      const lowerHeights = advance(lower);
-      ctx.clearRect(0, 0, 800, 300);
-      const drift = phase + time * (reduced.matches ? .00022 : .00055);
-      for (let x = 0; x < 800; x += 2) {
-        const index = Math.floor(x / 80);
-        const t = (x % 80) / 80;
-        const blend = t * t * (3 - 2 * t);
-        const sample = heights => heights[index] + (heights[index + 1] - heights[index]) * blend;
-        const fold = sample(frontHeights);
-        const ripple = Math.sin(x * .026 + drift + Math.sin(x * .014 - drift));
-        // Share a broad sweep, but let each hem wander within its own strip.
-        const sweep = 160 + .32 * (fold - 100);
-        const crest = sweep + 5 * ripple;
-        const backCrest = sweep - 13 + 7 * Math.tanh((sample(backHeights) - 100) / 35)
-          + 3 * Math.cos(x * .013 - drift * .73);
-        const lowerCrest = sweep + 14 + 7 * Math.tanh((sample(lowerHeights) - 100) / 35)
-          + 3 * Math.sin(x * .019 + drift * 1.21);
-        const reach = 105 + 25 * Math.sin(x * .018 - drift * .65) + 16 * grain[x / 2];
 
-        const glowTop = lowerCrest - 14;
-        ctx.globalAlpha = .85;
-        ctx.drawImage(glow, x, 0, 2, 200, x, glowTop, 2, canvas.height - glowTop);
+        // Three soft, offset wells make the current field feel deep rather than banded.
+        context.globalCompositeOperation = "screen";
+        for (let index = 0; index < field.length; index++) {
+          const well = field[index], pulse = staticFrame ? 1 : .92 + .08 * Math.sin(time * .00032 + index * 2.1);
+          const x = well.x * width + Math.sin(time * .00017 + index * 4) * width * .035;
+          const y = well.y * height + Math.cos(time * .00021 + index * 3) * height * .045;
+          const radius = Math.max(width, height) * well.radius * pulse;
+          const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
+          gradient.addColorStop(0, colors[well.tint] + "40");
+          gradient.addColorStop(.32, colors[(well.tint + 1) % colors.length] + "24");
+          gradient.addColorStop(1, colors[well.tint] + "00");
+          context.fillStyle = gradient;
+          context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+        }
 
-        // A distant veil follows its own contour behind the brighter front.
-        ctx.globalAlpha = .34;
-        ctx.drawImage(curtain, x, 0, 2, 200, x,
-          backCrest - .69 * 105, 2, 105);
-        ctx.globalAlpha = .78 + .18 * grain[x / 2];
-        ctx.drawImage(curtain, x, 0, 2, 200, x, crest - .69 * reach, 2, reach);
-        // Diffuse reflection below the hem keeps the horizon softly lit.
-        ctx.globalAlpha = .23;
-        ctx.drawImage(curtain, x, 60, 2, 140, x, lowerCrest - (138 - 60) / 140 * 195, 2, 195);
-      }
-      ctx.globalAlpha = 1;
-    };
-    draw(previous);
-    this.timer = setInterval(() => {
-      if (!document.hidden) draw(performance.now());
-    }, 33);
+        // Asymmetric orbital filaments spiral around offset magnetic wells.
+        for (let index = 0; index < field.length; index++) {
+          const well = field[index];
+          const cx = well.x * width + Math.sin(time * .00017 + index * 4) * width * .035;
+          const cy = well.y * height + Math.cos(time * .00021 + index * 3) * height * .045;
+          for (let strand = 0; strand < 4; strand++) {
+            const color = colors[(well.tint + strand) % colors.length];
+            const phase = time * (.00018 + strand * .000028) * well.spin + strand * 1.61 + index * 2.4;
+            const rx = width * (.13 + strand * .035);
+            const ry = height * (.19 + strand * .038);
+            context.beginPath();
+            for (let step = 0; step <= 132; step++) {
+              const progress = step / 132;
+              const angle = phase + progress * Math.PI * (1.45 + strand * .12);
+              const rough = 1 + .075 * Math.sin(angle * 3.2 + phase * .7) + .035 * Math.sin(angle * 7.1 - phase);
+              const swell = .93 + progress * .12 + .035 * Math.sin(time * .0004 + strand + index);
+              const x = cx + Math.cos(angle) * rx * rough * swell;
+              const y = cy + Math.sin(angle) * ry * rough * swell;
+              if (step === 0) context.moveTo(x, y); else context.lineTo(x, y);
+            }
+            context.strokeStyle = color + "17";
+            context.lineWidth = strand % 2 ? 7 : 11;
+            context.stroke();
+            context.strokeStyle = color + (strand % 2 ? "57" : "3d");
+            context.lineWidth = strand % 2 ? .72 : 1.05;
+            context.stroke();
+          }
+        }
+
+        // Motes follow a curling, locally turbulent vector field with short light trails.
+        context.globalCompositeOperation = "lighter";
+        for (const particle of particles) {
+          let vx = 8 + Math.sin(particle.y * .004 + time * .00036 + particle.phase) * 17;
+          let vy = Math.cos(particle.x * .0032 - time * .00029 + particle.phase) * 12;
+          for (const well of field) {
+            const dx = particle.x - well.x * width;
+            const dy = particle.y - well.y * height;
+            const distance = Math.max(34, Math.hypot(dx, dy));
+            const reach = Math.max(width, height) * well.radius;
+            const influence = Math.exp(-distance / reach);
+            const swirl = well.spin * (24 + particle.speed * .65) * influence;
+            vx += (-dy / distance) * swirl;
+            vy += (dx / distance) * swirl;
+            const pulse = Math.sin(distance * .014 - time * .001 + particle.phase) * 5 * influence;
+            vx += dx / distance * pulse;
+            vy += dy / distance * pulse;
+          }
+          const turbulence = Math.sin(particle.y * .011 + time * .0009 + particle.phase) * particle.wobble;
+          const dt = staticFrame || motion.matches ? 0 : Math.min(.04, (time - lastFrame) / 1000 || 0);
+          particle.gustTimer -= dt;
+          if (particle.gustTimer <= 0) {
+            particle.gustTargetX = (random() - .5) * 34;
+            particle.gustTargetY = (random() - .5) * 30;
+            particle.gustTimer = .22 + random() * 1.15;
+          }
+          particle.gustX += (particle.gustTargetX - particle.gustX) * Math.min(1, dt * 1.7);
+          particle.gustY += (particle.gustTargetY - particle.gustY) * Math.min(1, dt * 1.7);
+          vx += turbulence * 7 + particle.gustX;
+          vy += Math.cos(particle.x * .009 - time * .0008 + particle.phase) * particle.wobble * 6 + particle.gustY;
+          particle.history.pop();
+          particle.history.unshift({ x: particle.x, y: particle.y });
+          particle.x += vx * dt;
+          particle.y += vy * dt;
+          particle.life -= dt * (.035 + particle.speed * .00025);
+          if (particle.x < -20 || particle.x > width + 20 || particle.y < -20 || particle.y > height + 20 || particle.life <= 0) {
+            Object.assign(particle, makeParticle());
+          }
+          const alpha = (.13 + particle.life * .18) * (motion.matches ? .55 : 1);
+          context.beginPath();
+          for (let point = particle.history.length - 1; point >= 0; point--) {
+            const sample = particle.history[point];
+            if (point === particle.history.length - 1) context.moveTo(sample.x, sample.y);
+            else context.lineTo(sample.x, sample.y);
+          }
+          context.strokeStyle = colors[particle.hue] + Math.round(alpha * 255).toString(16).padStart(2, "0");
+          context.lineWidth = .55 + particle.life * .75;
+          context.stroke();
+          context.beginPath();
+          context.fillStyle = colors[particle.hue] + "a8";
+          context.arc(particle.x, particle.y, .45 + particle.life * .7, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.globalCompositeOperation = "source-over";
+      };
+      const tick = now => {
+        if (!running || document.hidden) { frame = 0; return; }
+        if (motion.matches) {
+          if (!lastFrame) paint(now, true);
+          frame = 0;
+          return;
+        }
+        if (now - lastFrame >= 32) {
+          elapsed += Math.min(.05, (now - (lastFrame || now)) / 1000);
+          paint(elapsed * 1000);
+          lastFrame = now;
+        }
+        frame = requestAnimationFrame(tick);
+      };
+      const start = () => { if (!frame && running && !document.hidden && !motion.matches) frame = requestAnimationFrame(tick); };
+      this.cancelAnimation = () => { running = false; cancelAnimationFrame(frame); frame = 0; };
+      this.motionQuery = motion;
+      this.resizeObserver = new ResizeObserver(resize);
+      this.resizeObserver.observe(this);
+      this.onVisibility = () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else start(); };
+      this.onMotion = () => { cancelAnimationFrame(frame); frame = 0; paint(elapsed * 1000, motion.matches); start(); };
+      document.addEventListener("visibilitychange", this.onVisibility);
+      motion.addEventListener?.("change", this.onMotion);
+      window.addEventListener("resize", resize, { passive: true });
+      this.onResize = resize;
+      resize();
+      start();
+    }
+
+    stop() {
+      this.cancelAnimation?.();
+      this.resizeObserver?.disconnect();
+      if (this.onVisibility) document.removeEventListener("visibilitychange", this.onVisibility);
+      if (this.onMotion) this.motionQuery?.removeEventListener?.("change", this.onMotion);
+      if (this.onResize) window.removeEventListener("resize", this.onResize);
+      if (this.timer) clearInterval(this.timer);
+    }
+
+    disconnectedCallback() { this.stop(); }
   }
 
-  disconnectedCallback() { clearInterval(this.timer); }
-}
-
-customElements.define("vaulted-aurora", VaultedAurora);
+  if (!customElements.get("vaulted-aurora")) customElements.define("vaulted-aurora", VaultedAurora);
+})();
