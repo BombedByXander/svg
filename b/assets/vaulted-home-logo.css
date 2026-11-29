@@ -1962,3 +1962,264 @@
  .vaulted-topnav-shell>.vaulted-topnav{width:100%!important;min-width:0!important;max-width:none!important}
  .home-page .home-search.electric-search-border{width:calc(100vw - 32px)!important}
 }
+
+
+/* V3: dashboard composition, launcher cards, and new content-page rhythm. */
+:host(.vaulted-home-active) .glass-shell.vaulted-topnav-shell > .vaulted-topnav,
+.vaulted-topnav-shell[data-home="true"] > .vaulted-topnav {
+  width: 292px !important; min-width: 292px !important; max-width: 292px !important;
+  padding: 18px 16px !important; gap: 11px !important;
+  background: #0e1118 !important; background-image: none !important;
+  border-right: 1px solid #ffffff16 !important;
+}
+.vaulted-topnav-shell:not([data-home="true"]) > .vaulted-topnav {
+  width: 292px !important; min-width: 292px !important; max-width: 292px !important;
+  background: #0e1118 !important; background-image: none !important;
+  border-right: 1px solid #ffffff16 !important;
+}
+.vaulted-topnav::before {
+  content: "VAULTED  /  WORKSPACE" !important;
+  position: static !important; display: flex !important; align-items: center !important;
+  box-sizing: border-box !important; width: 100% !important; height: 42px !important;
+  margin: 0 0 5px !important; padding: 0 0 0 34px !important;
+  transform: none !important; border-radius: 0 !important;
+  background: url("./vault.svg") left center / 25px 25px no-repeat !important;
+  box-shadow: none !important; color: #e5e4ec !important;
+  font-size: 11px !important; font-weight: 750 !important; letter-spacing: .13em !important;
+}
+:host(.vaulted-home-active) .glass-shell.vaulted-topnav-shell > .vaulted-topnav::before,
+.vaulted-topnav-shell[data-home="true"] > .vaulted-topnav::before {
+  content: "VAULTED  /  WORKSPACE" !important;
+  position: static !important; display: flex !important; transform: none !important;
+  width: 100% !important; height: 42px !important; margin: 0 0 5px !important;
+  padding: 0 0 0 34px !important; border-radius: 0 !important;
+  background: url("./vault.svg") left center / 25px 25px no-repeat !important;
+  box-shadow: none !important; color: #e5e4ec !important;
+  font-size: 11px !important; font-weight: 750 !important; letter-spacing: .13em !important;
+}
+.vaulted-topnav .vaulted-side-shortcuts {
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  grid-auto-rows: 66px !important; gap: 8px !important;
+  padding: 0 0 15px !important; border-bottom: 1px solid #ffffff18 !important;
+}
+.vaulted-topnav .vaulted-side-shortcuts > button {
+  width: 100% !important; min-width: 0 !important; max-width: none !important;
+  height: 66px !important; min-height: 66px !important; max-height: 66px !important;
+  border: 1px solid #ffffff15 !important; border-radius: 8px !important;
+  background: #171b24 !important; box-shadow: inset 0 1px #ffffff08 !important;
+}
+.vaulted-topnav .vaulted-side-shortcuts > button:hover {
+  transform: translateY(-2px) !important; border-color: #a99cfb !important;
+  background: #202431 !important;
+}
+.vaulted-topnav .vaulted-sidebar-heading {
+  min-height: 26px !important; padding: 2px 8px !important;
+  color: #7f8998 !important; font-size: 10px !important;
+  letter-spacing: .12em !important;
+}
+.vaulted-topnav .vaulted-sidebar-tab {
+  min-height: 41px !important; border: 0 !important; border-radius: 7px !important;
+  background: transparent !important; color: #aab2c0 !important;
+}
+.vaulted-topnav .vaulted-sidebar-tab.is-active {
+  border: 1px solid #b4a6ff60 !important; border-left: 3px solid #b4a6ff !important;
+  border-radius: 7px !important; background: #b4a6ff17 !important;
+  color: #f5f2ff !important; box-shadow: none !important;
+}
+.vaulted-topnav .vaulted-nav-item > button {
+  justify-content: flex-start !important; width: 100% !important;
+  min-height: 39px !important; height: 39px !important; padding: 0 10px !important;
+  gap: 12px !important; border: 0 !important; border-radius: 7px !important;
+  color: #aeb6c4 !important; font-size: 13px !important; font-weight: 550 !important;
+}
+.vaulted-topnav .vaulted-nav-item > button:hover { background: #ffffff0c !important; color: #fff !important; }
+.vaulted-topnav .vaulted-nav-item > button[aria-current="page"],
+.vaulted-topnav .vaulted-nav-item > button[aria-pressed="true"] {
+  background: #b4a6ff17 !important; color: #e4ddff !important;
+  box-shadow: inset 3px 0 #b4a6ff !important;
+}
+.vaulted-browser-toolbar {
+  min-height: 62px !important; padding-inline: 18px !important;
+  background: #12151d !important; border-bottom: 1px solid #ffffff16 !important;
+}
+.vaulted-browser-toolbar > .vaulted-urlbar {
+  height: 42px !important; border: 1px solid #ffffff22 !important;
+  border-radius: 8px !important; background: #090c12 !important;
+  box-shadow: inset 0 1px #ffffff09 !important;
+}
+:host(.vaulted-home-active) .home-page .home-hero,
+.vaulted-topnav-shell[data-home="true"] .home-page .home-hero {
+  position: relative !important; box-sizing: border-box !important;
+  display: grid !important; grid-template-columns: minmax(0,1.1fr) minmax(300px,.9fr) !important;
+  grid-template-rows: auto auto auto minmax(110px,1fr) !important;
+  align-content: center !important; align-items: center !important;
+  justify-items: stretch !important; gap: 0 7vw !important;
+  width: min(1320px,100%) !important; min-height: 100% !important;
+  margin: 0 auto !important; padding: clamp(32px,7vh,78px) clamp(28px,6vw,88px) 78px !important;
+  text-align: left !important;
+}
+.home-page .home-title {
+  grid-column: 1 !important; grid-row: 1 !important; justify-self: start !important;
+  margin: 0 !important; line-height: .98 !important; text-align: left !important;
+  font-size: clamp(58px,7vw,96px) !important; letter-spacing: -.075em !important;
+}
+.home-page .home-title-text {
+  background: linear-gradient(112deg,#f5f3ff 0%,#b5a7ff 42%,#9be2d0 78%,#f1d2bd 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  color: transparent !important; -webkit-text-fill-color: transparent !important;
+  filter: none !important; -webkit-text-stroke: 0 !important;
+}
+.home-page .home-greeting {
+  grid-column: 1 !important; grid-row: 2 !important; justify-self: start !important;
+  max-width: 36rem !important; margin: 14px 0 0 !important;
+  color: #c4c7d1 !important; font-size: clamp(15px,1.4vw,19px) !important;
+  font-weight: 450 !important; line-height: 1.55 !important; text-align: left !important;
+}
+.home-page .home-search.electric-search-border {
+  grid-column: 1 !important; grid-row: 3 !important; justify-self: start !important;
+  width: min(650px,100%) !important; max-width: none !important; min-height: 64px !important;
+  margin: 34px 0 0 !important; padding: 8px !important;
+  border: 1px solid #ffffff29 !important; border-radius: 9px !important;
+  background: #111722 !important; box-shadow: 0 16px 38px #02040a75 !important;
+  backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important;
+}
+.home-page .home-search.electric-search-border::before,
+.home-page .home-search.electric-search-border::after,
+.home-page .home-search.electric-search-border > .electric-search-canvas,
+.home-page .home-search.electric-search-border .electric-search-canvas {
+  content: none !important; display: none !important; visibility: hidden !important;
+  opacity: 0 !important; animation: none !important;
+}
+.home-page .home-search input { min-height: 46px !important; font-size: 16px !important; }
+.home-page .home-search button[type="submit"] {
+  width: 48px !important; height: 48px !important; border-radius: 7px !important;
+  background: #c4baff !important; color: #12111a !important;
+}
+.home-page .home-feature-links {
+  grid-column: 2 !important; grid-row: 1 / span 4 !important;
+  position: relative !important; align-self: center !important; justify-self: stretch !important;
+  display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 10px !important; margin: 0 !important; padding: 44px 0 0 !important;
+}
+.home-page .home-feature-links::before {
+  content: "OPEN A SPACE" !important; position: absolute !important;
+  top: 0 !important; left: 2px !important; color: #9ca5b4 !important;
+  font-size: 10px !important; font-weight: 750 !important; letter-spacing: .18em !important;
+}
+.home-page .home-feature-links button {
+  box-sizing: border-box !important; position: relative !important;
+  display: grid !important; grid-template-columns: 44px minmax(0,1fr) 20px !important;
+  grid-template-rows: 1fr !important; align-items: center !important; gap: 11px !important;
+  min-width: 0 !important; min-height: 102px !important; padding: 15px 12px !important;
+  border: 1px solid #ffffff1b !important; border-radius: 9px !important;
+  background: #121722e8 !important; color: #edf0f5 !important;
+  text-align: left !important; box-shadow: none !important;
+  backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important;
+}
+.home-page .home-feature-links button:hover {
+  transform: translateY(-3px) !important; border-color: #a99cfb !important;
+  background: #1b2130 !important; box-shadow: 0 12px 28px #02040a66 !important;
+}
+.home-page .home-launch-icon {
+  display: grid !important; place-items: center !important; width: 42px !important; height: 42px !important;
+  border: 1px solid #ffffff16 !important; border-radius: 8px !important;
+  background: #ffffff08 !important; color: #c4baff !important;
+}
+.home-page .home-feature-links button:nth-child(2) .home-launch-icon { color: #8fe0c8 !important; }
+.home-page .home-feature-links button:nth-child(3) .home-launch-icon { color: #f3c99f !important; }
+.home-page .home-feature-links button:nth-child(4) .home-launch-icon { color: #dfb7ff !important; }
+.home-page .home-launch-copy { display: flex !important; flex-direction: column !important; gap: 5px !important; min-width: 0 !important; }
+.home-page .home-launch-copy strong { color: #f4f2fa !important; font-size: 13px !important; font-weight: 650 !important; letter-spacing: -.01em !important; }
+.home-page .home-launch-copy small { color: #98a1b0 !important; font-size: 10px !important; font-weight: 450 !important; line-height: 1.35 !important; }
+.home-page .home-launch-arrow { justify-self: end !important; align-self: start !important; color: #87909e !important; font-size: 16px !important; }
+.home-page .home-feature-links button:hover .home-launch-arrow { color: #fff !important; }
+.vault-games-library {
+  max-width: 1480px !important; margin: 0 auto !important;
+  padding: 34px clamp(24px,4vw,62px) 56px !important;
+}
+.vault-games-library.games-page .vault-games-toolbar,
+.vault-games-library.apps-page .vault-games-toolbar {
+  display: grid !important; grid-template-columns: 1fr auto !important;
+  align-items: end !important; gap: 20px !important;
+  margin: 0 0 28px !important; padding: 0 0 24px !important;
+  border: 0 !important; border-bottom: 1px solid #ffffff22 !important;
+  border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+.vault-games-library .vault-games-title {
+  font-size: clamp(34px,4vw,52px) !important; font-weight: 650 !important;
+  line-height: .95 !important; letter-spacing: -.065em !important;
+}
+.vault-games-library.games-page .vault-games-title { color: #c1b5ff !important; }
+.vault-games-library.apps-page .vault-games-title { color: #9ce4d1 !important; }
+.vault-games-library .vault-games-search-shell {
+  height: 46px !important; border: 1px solid #ffffff24 !important;
+  border-radius: 8px !important; background: #131821 !important; box-shadow: none !important;
+}
+.vault-games-library .vault-games-tabs {
+  gap: 5px !important; margin: 0 0 22px !important; padding: 0 0 12px !important;
+  border: 0 !important; border-bottom: 1px solid #ffffff16 !important;
+  border-radius: 0 !important; background: transparent !important;
+}
+.vault-games-library .vault-games-tabs button {
+  height: 35px !important; padding: 0 14px !important;
+  border: 1px solid transparent !important; border-radius: 7px !important;
+  background: transparent !important; color: #929baa !important;
+}
+.vault-games-library .vault-games-tabs button[aria-selected="true"],
+.vault-games-library .vault-games-tabs button[aria-pressed="true"] {
+  border-color: #b6a6ff44 !important; background: #b6a6ff17 !important; color: #f0eaff !important;
+}
+.vault-games-library .vault-games-grid {
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,205px),1fr)) !important;
+  gap: 18px !important;
+}
+.vault-games-library .vault-game-motion-wrapper { aspect-ratio: 1.18 !important; }
+.vault-games-library .vault-game-card {
+  overflow: hidden !important; border: 1px solid #ffffff21 !important;
+  border-radius: 8px !important; background: #131821 !important; box-shadow: none !important;
+}
+.vault-games-library .vault-game-card > img { filter: saturate(.86) contrast(1.04) !important; transition: transform .28s ease,filter .28s ease !important; }
+.vault-games-library .vault-game-card:hover > img { transform: scale(1.04) !important; filter: saturate(1.1) contrast(1.05) !important; }
+.vault-games-library .vault-game-card-overlay { background: linear-gradient(180deg,transparent 30%,#07090fed 100%) !important; }
+.vault-games-library .vault-game-card-title p { font-size: 13px !important; font-weight: 650 !important; }
+.vault-games-library.apps-page .vault-game-motion-wrapper { aspect-ratio: 1.35 !important; }
+.vault-games-library.apps-page .vault-game-card { border-radius: 14px !important; }
+.vault-games-library.apps-page .vault-game-card:hover { border-color: #89ddc5 !important; }
+.vaulted-ai {
+  padding: clamp(28px,5vw,64px) !important; gap: 22px !important;
+  background: #0e1118 !important;
+}
+.vaulted-ai-header { padding-bottom: 22px !important; border-bottom: 1px solid #ffffff20 !important; }
+.vaulted-ai-header h1 { font-size: 28px !important; letter-spacing: -.045em !important; }
+.vaulted-ai-feed { width: min(100%,980px) !important; gap: 18px !important; }
+.vaulted-ai-message { border-radius: 10px !important; }
+.vaulted-ai-message.is-user { background: #292341 !important; border-color: #9f8bf455 !important; }
+.vaulted-ai-message.is-assistant { background: #151a23 !important; border-color: #ffffff17 !important; }
+.vaulted-ai-composer { border-radius: 10px !important; background: #151a23 !important; border-color: #ffffff23 !important; box-shadow: 0 12px 28px #0004 !important; }
+.members-directory { background: #0e1118 !important; }
+.members-directory-header { min-height: 150px !important; border-radius: 10px !important; background: #171d27 !important; box-shadow: none !important; }
+.members-directory-card { border-radius: 9px !important; background: #151a23 !important; box-shadow: none !important; }
+.appearance-section { border-radius: 9px !important; background: #151a23 !important; box-shadow: none !important; }
+.profile-card,.profile-preview-shell { border-radius: 10px !important; background: #151a23 !important; box-shadow: 0 18px 50px #0005 !important; }
+.vaulted-cloak-preview-tab { border-radius: 8px !important; background: #1b2230 !important; }
+.vaulted-music-player { border-radius: 10px !important; background: #151a23 !important; }
+.vaulted-topnav-shell :is(input,textarea,select) { border-radius: 8px !important; }
+@media(max-width:980px){
+ :host(.vaulted-home-active) .home-page .home-hero,
+ .vaulted-topnav-shell[data-home="true"] .home-page .home-hero {
+   grid-template-columns: minmax(0,1fr) !important; grid-template-rows: auto auto auto auto !important;
+   gap: 0 !important; padding: 42px 28px 110px !important;
+ }
+ .home-page .home-title { grid-column: 1 !important; grid-row: 1 !important; }
+ .home-page .home-greeting { grid-column: 1 !important; grid-row: 2 !important; }
+ .home-page .home-search.electric-search-border { grid-column: 1 !important; grid-row: 3 !important; }
+ .home-page .home-feature-links { grid-column: 1 !important; grid-row: 4 !important; margin-top: 34px !important; }
+}
+@media(max-width:620px){
+ .home-page .home-hero { padding-inline: 18px !important; }
+ .home-page .home-feature-links { grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; }
+ .home-page .home-feature-links button { min-height: 78px !important; }
+ .vault-games-library { padding: 24px 16px 40px !important; }
+ .vault-games-library .vault-games-toolbar { grid-template-columns: minmax(0,1fr) !important; }
+ .vault-games-library .vault-games-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; }
+}
