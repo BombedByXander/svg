@@ -2285,3 +2285,50 @@
     width: 100% !important; min-width: 0 !important; max-width: none !important; flex-basis: auto !important;
   }
 }
+
+/* Center the classic home stack inside the space to the right of the rail. */
+:host(.vaulted-home-active) .home-page .home-hero,
+.vaulted-topnav-shell[data-home="true"] .home-page .home-hero {
+  display: grid !important; grid-template-columns: minmax(0,1fr) !important;
+  grid-template-rows: auto auto auto auto !important; align-content: center !important;
+  align-items: center !important; justify-items: center !important; gap: 0 !important;
+  width: 100% !important; min-height: 100% !important; height: 100% !important;
+  margin: 0 !important; padding: 20px 24px 52px !important; text-align: center !important;
+}
+.home-page .home-title {
+  grid-column: 1 !important; grid-row: 1 !important; justify-self: center !important;
+  margin: 0 !important; text-align: center !important; font-size: clamp(54px,7vw,88px) !important;
+}
+.home-page .home-greeting {
+  grid-column: 1 !important; grid-row: 2 !important; justify-self: center !important;
+  max-width: min(560px,calc(100% - 32px)) !important; margin: 10px auto 0 !important; text-align: center !important;
+}
+.home-page .home-search.electric-search-border {
+  grid-column: 1 !important; grid-row: 3 !important; justify-self: center !important;
+  width: min(680px,calc(100% - 32px)) !important; max-width: 680px !important; margin: 30px auto 0 !important;
+}
+.home-page .home-feature-links {
+  grid-column: 1 !important; grid-row: 4 !important; position: relative !important;
+  display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: center !important;
+  gap: 8px !important; width: max-content !important; max-width: calc(100% - 24px) !important;
+  margin: 16px auto 0 !important; padding: 0 !important;
+}
+.home-page .home-feature-links::before { content: none !important; display: none !important; }
+.home-page .home-feature-links button {
+  display: inline-flex !important; grid-template-columns: none !important; grid-template-rows: none !important;
+  align-items: center !important; justify-content: center !important; gap: 8px !important;
+  min-height: 34px !important; height: auto !important; padding: 0 14px !important;
+  border: 1px solid color-mix(in srgb,var(--border-3) 78%,transparent) !important; border-radius: 999px !important;
+  background: color-mix(in srgb,var(--bg-2) 70%,transparent) !important; color: var(--text) !important;
+  text-align: center !important; box-shadow: none !important;
+}
+.home-page .home-launch-icon { width: 18px !important; height: 18px !important; border: 0 !important; background: transparent !important; }
+.home-page .home-launch-copy { display: contents !important; }
+.home-page .home-launch-copy strong { font-size: 12px !important; }
+.home-page .home-launch-copy small,.home-page .home-launch-arrow { display: none !important; }
+@media(max-width:700px) {
+  :host(.vaulted-home-active) .home-page .home-hero,
+  .vaulted-topnav-shell[data-home="true"] .home-page .home-hero { padding: 28px 16px 56px !important; }
+  .home-page .home-title { font-size: clamp(44px,12vw,68px) !important; }
+  .home-page .home-search.electric-search-border { width: calc(100% - 12px) !important; margin-top: 24px !important; }
+}
