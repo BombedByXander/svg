@@ -1260,7 +1260,6 @@
 :host(.vaulted-home-active) .vaulted-reactbits-glass-host > .glass-surface {
   position: absolute !important; inset: 0 !important; display: block !important;
   width: 100% !important; height: 100% !important; border-radius: 0 !important;
-  background-color: rgba(255,255,255,.045) !important;
 
   pointer-events: none !important;
 }
@@ -1822,7 +1821,7 @@
   width: 276px !important; min-width: 276px !important; max-width: 276px !important;
   padding: 18px 15px !important;
   gap: 12px !important;
-  background: #10131b !important;
+  background: transparent !important;
   background-image: none !important;
   border-right: 1px solid #ffffff17 !important;
   box-shadow: 8px 0 28px #03050b45 !important;
@@ -1830,7 +1829,7 @@
 }
 .vaulted-topnav-shell:not([data-home="true"]) > .vaulted-topnav {
   width: 276px !important; min-width: 276px !important; max-width: 276px !important;
-  background: #10131b !important; background-image: none !important;
+  background: transparent !important; background-image: none !important;
   border-right: 1px solid #ffffff17 !important;
   backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
 }
