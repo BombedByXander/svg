@@ -12,6 +12,14 @@
   ];
   const NLINES = 16, NVERT = 18;
   const rgb = hex => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+  const blueShade = (hue, saturation, lightness) => {
+    const s = saturation / 100, l = lightness / 100;
+    const chroma = (1 - Math.abs(2 * l - 1)) * s;
+    const x = chroma * (1 - Math.abs((hue / 60) % 2 - 1));
+    const m = l - chroma / 2;
+    const sectors = hue < 60 ? [chroma, x, 0] : hue < 120 ? [x, chroma, 0] : hue < 180 ? [0, chroma, x] : hue < 240 ? [0, x, chroma] : hue < 300 ? [x, 0, chroma] : [chroma, 0, x];
+    return sectors.map(channel => Math.round((channel + m) * 255));
+  };
   const palette = COLORS.map(rgb);
   const random = (() => { let seed = 0x51ed270b; return () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
 
@@ -47,12 +55,14 @@
         }
       };
       const buildSprites = () => {
+        const refreshShift = Math.random() * 4;
         sprites = Array.from({ length: 8 }, (_, i) => ({
           // Evenly distribute the first wave so the aliens are visible at startup.
           x: width * (i + .5) / 8,
           y: Math.max(height * .12, 40) + height * (.12 + random() * .38),
           dir: random() < .5 ? 1 : -1, vx: 34 + random() * 34, scale: 1.2 + random() * .32,
-          type: random() < .5 ? 0 : 1, color: random() < .5 ? 1 : 2,
+          type: random() < .5 ? 0 : 1,
+          color: blueShade(198 + i * 4.5 + refreshShift + Math.random() * 1.2, 78 + Math.random() * 16, 56 + Math.random() * 12),
           phase: random() * 10, flap: 1.4 + random() * .9
         }));
       };
@@ -101,14 +111,14 @@
           if (!frozen) {
             s.x += s.vx * s.dir * speed * dt;
             if (s.dir === 1 && s.x > width + 80 || s.dir === -1 && s.x < -80) {
-              s.dir = random() < .5 ? 1 : -1; s.type = random() < .5 ? 0 : 1; s.color = 1 + (random() * (palette.length - 1) | 0);
+              s.dir = random() < .5 ? 1 : -1; s.type = random() < .5 ? 0 : 1;
               s.vx = 22 + random() * 28; s.y = Math.max(height * .12, 40) + random() * height * .42;
               s.x = s.dir === 1 ? -100 - random() * width * .8 : width + 100 + random() * width * .8;
             }
           }
           const rows = frames[frozen ? 0 : Math.floor(s.phase + t * s.flap) % frames.length];
           const x0 = Math.round(s.x / P) * P, y0 = Math.round(s.y / P) * P;
-          const color = palette[s.color];
+          const color = s.color;
           const halo = ctx.createRadialGradient(x0 + rows[0].length * blockSize / 2, y0 + rows.length * blockSize / 2, 0,
             x0 + rows[0].length * blockSize / 2, y0 + rows.length * blockSize / 2, 58 * s.scale);
           halo.addColorStop(0, `rgba(${color[0]},${color[1]},${color[2]},.24)`);
