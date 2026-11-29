@@ -2223,3 +2223,22 @@
  .vault-games-library .vault-games-toolbar { grid-template-columns: minmax(0,1fr) !important; }
  .vault-games-library .vault-games-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; }
 }
+
+/* Crucible Arcade canvas backdrop */
+:host(.vaulted-home-active) .vaulted-home-scene::after,
+:host(.vaulted-home-active) .home-page .home-hero::before { content: none !important; display: none !important; }
+:host(.vaulted-home-active) .home-page .home-hero > video.vaulted-home-video-bg { display: none !important; }
+:host(.vaulted-home-active) .vaulted-home-scene > vaulted-aurora {
+  inset: 0 !important; z-index: 0 !important; filter: none !important; opacity: 1 !important;
+}
+:host(.vaulted-home-active) .vaulted-home-scene .arcade-scanlines,
+:host(.vaulted-home-active) .vaulted-home-scene .arcade-vignette {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+}
+:host(.vaulted-home-active) .vaulted-home-scene .arcade-scanlines {
+  background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.32) 0, rgba(0,0,0,.32) 1px, transparent 1px, transparent 3px);
+  opacity: .5;
+}
+:host(.vaulted-home-active) .vaulted-home-scene .arcade-vignette {
+  background: radial-gradient(120% 120% at 50% 40%, transparent 58%, rgba(0,0,0,.6) 100%);
+}
