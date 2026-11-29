@@ -1829,3 +1829,136 @@
 @media (prefers-reduced-motion: reduce) {
   .vaulted-topnav-shell > .flex.flex-col.flex-1 :is(button,[role=button],input,textarea,select) { transition: none !important; }
 }
+
+
+/* Definite visual reset for Vaulted's current home and route surfaces. */
+:host(.vaulted-home-active) .glass-shell.vaulted-topnav-shell > .vaulted-topnav,
+.vaulted-topnav-shell[data-home="true"] > .vaulted-topnav {
+  width: 276px !important; min-width: 276px !important; max-width: 276px !important;
+  padding: 18px 15px !important;
+  gap: 12px !important;
+  background: #10131b !important;
+  background-image: none !important;
+  border-right: 1px solid #ffffff17 !important;
+  box-shadow: 8px 0 28px #03050b45 !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.vaulted-topnav-shell:not([data-home="true"]) > .vaulted-topnav {
+  width: 276px !important; min-width: 276px !important; max-width: 276px !important;
+  background: #10131b !important; background-image: none !important;
+  border-right: 1px solid #ffffff17 !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.vaulted-topnav .vaulted-side-shortcuts {
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  grid-auto-rows: 62px !important; gap: 9px !important;
+  padding: 0 0 15px !important;
+  border-bottom: 1px solid #ffffff1b !important;
+}
+.vaulted-topnav .vaulted-side-shortcuts > button {
+  width: 100% !important; min-width: 0 !important; max-width: none !important;
+  height: 62px !important; min-height: 62px !important; max-height: 62px !important;
+  border: 1px solid #ffffff17 !important; border-radius: 13px !important;
+  background: #191d27 !important;
+}
+.vaulted-topnav .vaulted-side-shortcuts > button:hover {
+  transform: translateY(-2px) !important; border-color: #94d6c766 !important;
+  background: #202733 !important;
+}
+.vaulted-topnav .vaulted-sidebar-tab {
+  min-height: 40px !important; padding-inline: 12px !important;
+  border: 1px solid transparent !important; border-radius: 9px !important;
+  background: transparent !important; color: #c2c8d3 !important;
+}
+.vaulted-topnav .vaulted-sidebar-tab.is-active {
+  border-color: #83d9c244 !important; border-left: 3px solid #83d9c2 !important;
+  background: #83d9c214 !important; color: #f0fbf8 !important;
+  box-shadow: none !important;
+}
+.vaulted-topnav .vaulted-nav-item > button {
+  height: 40px !important; min-height: 40px !important;
+  padding: 0 11px !important; gap: 12px !important;
+  border: 1px solid transparent !important; border-radius: 9px !important;
+  color: #bac2cf !important; font-size: 13px !important; font-weight: 550 !important;
+}
+.vaulted-topnav .vaulted-nav-item > button:hover {
+  background: #ffffff0c !important; color: #fff !important;
+}
+.vaulted-topnav .vaulted-nav-item > button[aria-current="page"],
+.vaulted-topnav .vaulted-nav-item > button[aria-pressed="true"] {
+  border-color: #b6a4ff37 !important; background: #b6a4ff15 !important;
+  color: #e6deff !important;
+}
+.vaulted-browser-toolbar {
+  min-height: 58px !important; padding-inline: 15px !important;
+  background: #11141b !important; border-bottom: 1px solid #ffffff18 !important;
+}
+.vaulted-browser-toolbar > .vaulted-urlbar {
+  height: 40px !important; border: 1px solid #ffffff24 !important;
+  border-radius: 11px !important; background: #090b10 !important;
+  box-shadow: inset 0 1px 0 #ffffff09 !important;
+}
+.home-page .home-title-text {
+  color: transparent !important; -webkit-text-fill-color: transparent !important;
+  background: linear-gradient(105deg,#fff 2%,#c9c2ff 34%,#8cddcd 72%,#ffdfbe 100%) !important;
+  background-size: 100% 100% !important; background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-stroke: 0 !important;
+  filter: drop-shadow(0 7px 24px #0008) !important;
+}
+.home-page .home-search.electric-search-border {
+  width: min(620px,calc(100vw - 44px)) !important; min-height: 60px !important;
+  padding: 7px 9px 7px 18px !important;
+  border: 1px solid #ffffff2e !important; border-radius: 13px !important;
+  background: #11151de8 !important; box-shadow: 0 14px 42px #0006 !important;
+  backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important;
+}
+.home-page .home-search.electric-search-border::before,
+.home-page .home-search.electric-search-border > .electric-search-canvas {
+  content: none !important; display: none !important; opacity: 0 !important;
+}
+.home-page .home-search:focus-within {
+  border-color: #a9a0e5 !important; box-shadow: 0 0 0 4px #a9a0e529,0 16px 44px #0007 !important;
+}
+.home-page .home-search input { font-size: 15px !important; }
+.home-page .home-search button[type="submit"] {
+  width: 42px !important; height: 42px !important; border-radius: 9px !important;
+  background: #d8d1ff !important; color: #171523 !important;
+}
+.home-page .home-feature-links button {
+  min-height: 38px !important; padding: 0 15px !important;
+  border: 1px solid #ffffff20 !important; border-radius: 9px !important;
+  background: #11151dd9 !important; color: #edf0f5 !important;
+  box-shadow: none !important; backdrop-filter: blur(10px) !important;
+}
+.home-page .home-feature-links button:hover {
+  border-color: #83d9c2 !important; background: #18221f !important;
+}
+.vault-games-library.games-page .vault-games-toolbar,
+.vault-games-library.apps-page .vault-games-toolbar {
+  padding-bottom: 24px !important; border-bottom: 1px solid #ffffff23 !important;
+}
+.vault-games-library.games-page .vault-games-title { color: #c8bcff !important; }
+.vault-games-library.apps-page .vault-games-title { color: #9ce5d2 !important; }
+.vault-games-library .vault-game-card {
+  overflow: hidden !important; border-radius: 9px !important;
+  background: #11141b !important; border-color: #ffffff21 !important;
+}
+.vault-games-library .vault-game-card > img { filter: saturate(.9) contrast(1.04) !important; }
+.vault-games-library .vault-game-card:hover > img { filter: saturate(1.12) contrast(1.06) !important; }
+.vault-games-library .vault-game-card-overlay {
+  background: linear-gradient(180deg,transparent 30%,#080a10ed 100%) !important;
+}
+.vaulted-ai { background: #0b0d12 !important; }
+.vaulted-ai-header { border-bottom: 1px solid #ffffff20 !important; }
+.vaulted-ai-composer { background: #151820 !important; border-color: #ffffff26 !important; }
+.members-directory { background: #0b0d12 !important; }
+.members-directory-header { background: #141821 !important; border-color: #ffffff20 !important; }
+.members-directory-card { background: #141821 !important; border-color: #ffffff1f !important; }
+.appearance-section { background: #141821 !important; border-color: #ffffff20 !important; }
+.profile-card,.profile-preview-shell { background: #141821 !important; border-color: #ffffff20 !important; }
+.vaulted-cloak-preview-tab { background: #1b202b !important; border: 1px solid #ffffff24 !important; }
+@media(max-width:700px){
+ .vaulted-topnav-shell>.vaulted-topnav{width:100%!important;min-width:0!important;max-width:none!important}
+ .home-page .home-search.electric-search-border{width:calc(100vw - 32px)!important}
+}
