@@ -2405,3 +2405,7 @@
 :host(.vaulted-home-active) .home-page .home-clock, :host(.vaulted-home-active) .home-page .home-clock * { filter:grayscale(1)!important; }
 :host(.vaulted-home-active) .home-page .home-clock-time, :host(.vaulted-home-active) .home-page .home-clock-meta { color:#dedee2!important; -webkit-text-fill-color:#dedee2!important; background:none!important; }
 :host(.vaulted-home-active) .home-page .home-made-by, :host(.vaulted-home-active) .home-page .home-credit, :host(.vaulted-home-active) .home-page .home-copyright, :host(.vaulted-home-active) .home-page .home-legal { filter:grayscale(1)!important; color:#a8a8ae!important; -webkit-text-fill-color:#a8a8ae!important; background:none!important; }
+
+/* Match the comfortable 90% browser-zoom scale at the site level. */
+:host { zoom:.9; position:fixed!important; inset:0 auto auto 0!important; width:111.111vw!important; height:111.111vh!important; height:111.111dvh!important; transform-origin:top left!important; }
+:host(.vaulted-home-active) { width:111.111vw!important; height:111.111vh!important; height:111.111dvh!important; }
