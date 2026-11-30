@@ -2390,8 +2390,8 @@
 .vaulted-topnav > .vaulted-sidebar-tabs { margin-top:0!important; min-height:0!important; }
 :host(.vaulted-home-active) .vaulted-topnav > .vaulted-sidebar-tabs { margin-top:0!important; min-height:0!important; padding-top:0!important; }
 /* Compact the browser toolbar vertically while preserving its controls. */
-.glass-shell.vaulted-topnav-shell > .vaulted-browser-toolbar { height:54px!important; min-height:54px!important; max-height:54px!important; padding-block:0!important; box-sizing:border-box!important; }
-@media(max-width:680px){.glass-shell.vaulted-topnav-shell > .vaulted-browser-toolbar { height:46px!important; min-height:46px!important; max-height:46px!important; }}
+.glass-shell.vaulted-topnav-shell > .vaulted-browser-toolbar { height:49px!important; min-height:49px!important; max-height:49px!important; padding-block:0!important; box-sizing:border-box!important; }
+@media(max-width:680px){.glass-shell.vaulted-topnav-shell > .vaulted-browser-toolbar { height:41px!important; min-height:41px!important; max-height:41px!important; }}
 
 /* Monochrome Aurora theme: neutralize the green glass, accents, and home backdrop. */
 [data-theme="aurora"] { color-scheme:dark; --bg-base:#09090b; --bg-1-base:#111114; --bg-2-base:#19191d; --bg-3-base:#222226; --bg-4-base:#2d2d32; --accent:#c4c4ca; --accent-2:#85858d; --accent-glow:#d8d8e070; --text:#e2e2e6; --text-muted:#a1a1a8; --bright-text:#fafafa; --border:#e4e4e838; --border-2:#e4e4e824; --border-3:#e4e4e817; --border-4:#e4e4e80d; background-color:#09090b; }
@@ -2406,6 +2406,9 @@
 :host(.vaulted-home-active) .home-page .home-clock-time, :host(.vaulted-home-active) .home-page .home-clock-meta { color:#dedee2!important; -webkit-text-fill-color:#dedee2!important; background:none!important; }
 :host(.vaulted-home-active) .home-page .home-made-by, :host(.vaulted-home-active) .home-page .home-credit, :host(.vaulted-home-active) .home-page .home-copyright, :host(.vaulted-home-active) .home-page .home-legal { filter:grayscale(1)!important; color:#a8a8ae!important; -webkit-text-fill-color:#a8a8ae!important; background:none!important; }
 
-/* Match the comfortable 90% browser-zoom scale at the site level. */
-:host { zoom:.9; position:fixed!important; inset:0 auto auto 0!important; width:111.111vw!important; height:111.111vh!important; height:111.111dvh!important; transform-origin:top left!important; }
-:host(.vaulted-home-active) { width:111.111vw!important; height:111.111vh!important; height:111.111dvh!important; }
+
+/* 90% interface density: preserve page geometry and reduce fixed-size chrome. */
+.glass-shell.vaulted-topnav-shell > .vaulted-topnav { width:216px!important; min-width:216px!important; max-width:216px!important; flex-basis:216px!important; padding-inline:18px!important; }
+.vaulted-topnav-shell > .vaulted-browser-toolbar { height:49px!important; min-height:49px!important; max-height:49px!important; }
+.home-page .home-title { font-size:clamp(43px,5.85vw,65px)!important; }
+.home-page .home-search { max-width:612px!important; }
