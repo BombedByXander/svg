@@ -2384,3 +2384,11 @@
   background-image: none !important; pointer-events: none !important;
 }
 .home-page .home-title-text > .home-title-trademark { display: none !important; }
+
+/* Free the hidden shortcut row so tabs begin at the top of the sidebar. */
+.vaulted-topnav > .vaulted-side-shortcuts { display:none!important; }
+.vaulted-topnav > .vaulted-sidebar-tabs { margin-top:0!important; min-height:0!important; }
+:host(.vaulted-home-active) .vaulted-topnav > .vaulted-sidebar-tabs { margin-top:0!important; min-height:0!important; padding-top:0!important; }
+/* Compact the browser toolbar vertically while preserving its controls. */
+.glass-shell.vaulted-topnav-shell > .vaulted-browser-toolbar { height:54px!important; min-height:54px!important; max-height:54px!important; padding-block:0!important; box-sizing:border-box!important; }
+@media(max-width:680px){.glass-shell.vaulted-topnav-shell > .vaulted-browser-toolbar { height:46px!important; min-height:46px!important; max-height:46px!important; }}
