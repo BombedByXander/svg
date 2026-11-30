@@ -2399,3 +2399,9 @@
 .home-page .home-greeting { background-image:none!important; color:#b8b8be!important; -webkit-text-fill-color:#b8b8be!important; }
 .home-page .home-logo-mark { filter:grayscale(1)!important; }
 :host(.vaulted-home-active) .vaulted-home-scene > vaulted-aurora { filter:grayscale(1)!important; }
+
+/* Apply the grayscale palette at the web component host, where the active theme is stored. */
+:host([data-theme="aurora"]) { color-scheme:dark; --bg-base:#09090b; --bg-1-base:#111114; --bg-2-base:#19191d; --bg-3-base:#222226; --bg-4-base:#2d2d32; --accent:#c4c4ca; --accent-2:#85858d; --accent-glow:#d8d8e070; --text:#e2e2e6; --text-muted:#a1a1a8; --bright-text:#fafafa; --border:#e4e4e838; --border-2:#e4e4e824; --border-3:#e4e4e817; --border-4:#e4e4e80d; }
+:host(.vaulted-home-active) .home-page .home-clock, :host(.vaulted-home-active) .home-page .home-clock * { filter:grayscale(1)!important; }
+:host(.vaulted-home-active) .home-page .home-clock-time, :host(.vaulted-home-active) .home-page .home-clock-meta { color:#dedee2!important; -webkit-text-fill-color:#dedee2!important; background:none!important; }
+:host(.vaulted-home-active) .home-page .home-made-by, :host(.vaulted-home-active) .home-page .home-credit, :host(.vaulted-home-active) .home-page .home-copyright, :host(.vaulted-home-active) .home-page .home-legal { filter:grayscale(1)!important; color:#a8a8ae!important; -webkit-text-fill-color:#a8a8ae!important; background:none!important; }
