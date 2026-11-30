@@ -11,7 +11,7 @@
     <link rel="dns-prefetch" href="https://ep-round-sun-bcjqrx2v.neonauth.c-16.us-east-1.aws.neon.tech" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-    <title>Under Construction — Coming Soon</title>
+    <title>vaulted</title>
     <script>
       (() => {
         console.warn(
@@ -23,90 +23,11 @@
     </script>
     <meta name="description" content="vaulted" />
     <script>try{localStorage.removeItem("vaulted-aiden-mode")}catch{}</script>
-    <script>window.__vaultedStartApp = function(){(function(r){var d="cherri_cdn_down",h=document,j=(r.cdn.match(/@([^/]+)\/$/)||[])[1]||"",_=r.cdn?[r.cdn].concat(r.mirrors.map(function(e){return e.replace("{ref}",j)})):[],o=[""],l="";function y(){try{var e=JSON.parse(localStorage.getItem(d)||"null");if(e&&e.down&&Date.now()-e.at<r.ttl)return e}catch{}return{at:Date.now(),down:[]}}function w(e){var t=_.indexOf(e);if(!(t<0)){var n=y();n.down.indexOf(t)<0&&n.down.push(t);var s=JSON.stringify(n);try{localStorage.setItem(d,s)}catch{}try{caches.open("cherri-shell").then(function(i){return i.put(new URL("cdn-down",location.href).href,new Response(s))})}catch{}}}function k(e){w(e),o=o.filter(function(t){return t!==e}),l===e&&(l=o[0]),window.__cherriAssets=l}function v(e,t,n,s,i){var m=l,u=h.createElement(e);for(var S in s)u[S]=s[S];(e==="script"||s.as==="script")&&(u.fetchPriority="high"),m&&n&&(u.integrity=n,u.crossOrigin="anonymous"),u.onload=function(){i&&i()},u.onerror=function(){u.remove(),m?(k(m),v(e,t,n,s,i)):i&&i()},u[e==="link"?"href":"src"]=m+t,h.head.appendChild(u)}function g(e){e>=r.js.length||v("script",r.js[e][0],r.js[e][1],{},function(){g(e+1)})}function O(){l=o[0],window.__cherriAssets=l;var e;for(e=0;e<r.css.length;e++)v("link",r.css[e][0],r.css[e][1],{rel:"stylesheet"});for(e=0;e<r.js.length;e++)v("link",r.js[e][0],r.js[e][1],{rel:"preload",as:"script"});h.readyState==="loading"?h.addEventListener("DOMContentLoaded",function(){g(0)}):g(0)}function x(){var e=navigator.serviceWorker;if(!(!r.latest||e&&e.controller)){try{if(Date.now()-Number(localStorage.getItem(d+"_reload"))<6e5)return}catch{return}fetch(r.latest,{cache:"no-store"}).then(function(t){return t.ok?t.text():r.stamp}).then(function(t){if(t.trim()!==r.stamp){try{localStorage.setItem(d+"_reload",String(Date.now()))}catch{}return fetch(location.href,{cache:"reload"})}}).catch(function(){})}}var D=y().down,a=_.filter(function(e,t){return D.indexOf(t)<0});if(!a.length)return O();setTimeout(x,3e3);var b=new AbortController,c=a.map(function(){return 0}),f=!1;function p(e){if(!f){for(var t=0;t<a.length;t++){if(c[t]===0&&!e)return;if(c[t]===1)break}if(f=!0,e)for(t=0;t<a.length;t++)c[t]!==1&&w(a[t]);o=a.filter(function(n,s){return c[s]===1}).concat([""]),O()}}setTimeout(function(){if(!f)p(!0);else for(var e=0;e<a.length;e++)c[e]!==1&&w(a[e]);b.abort()},r.wait),a.forEach(function(e,t){fetch(e+r.probe,{signal:b.signal,cache:"no-store"}).then(function(n){return n.ok?n.text():""}).then(function(n){if(c[t]=/^[0-9a-f]{16}$/.test(n.trim())?1:2,!f)return p(!1);c[t]===1&&o.indexOf(e)<0&&o.splice(o.length-1,0,e)},function(){c[t]=2,f||p(!1)})})})({"cdn":"","mirrors":[],"probe":"build.txt","latest":"build.txt","stamp":"2026112900000046","wait":2500,"ttl":21600000,"css":[["assets/vaulted-home-logo.css?v=density-90-20261129", "sha384-oZjDIJ6bfAPa+WmXgnZUXBdAUzHWFgxvxbfZ0RsFp7W9jJ6+Bb+Nd2MwOCzJ9ttR"]],"js":[["assets/vaulted-music-player.js?v=integrity-17","sha384-Iuv6F/mJ9Efp390O/LqYMdRiFRL1OBY6VHw4DlbHhF0RqoEAu0SVI5fi2wec9izd"],["cfvi4/szst2w-20261020.js","sha384-ero1toICukQo7ocK0O04ZaGNmNvup9RwCKnzufJzntzvwq2aJh+S6r2Yu6wfeKCK"],["6m9rd/ybnwpk.js","sha384-BhhDA1OeBRnVFywdW2ACw5YFy2uDbhZGRG8/S9Jskv7p0OC5YLd7+wgk4/+mIHcl"],["assets/vaulted-neon-accounts.js?v=integrity-17","sha384-AVCVnH80KpUbCqIRgmkQ/oN8OJQyc4kYyTOs9+0ZnEx6qpyFeQHYWzoKfsT6Kjv9"],["assets/apps-catalog.js","sha384-HnpHn8CB+aftqmzWCPQUi2LE5o2J2klFrEcfczDYTtlHt9k45GF8Agzcq+N2D/QP"],["assets/vaulted-language.js?v=integrity-17","sha384-hwVfIOugZQlG15FLCSqTOtmyS6BMOAiaVIXVqYd30IsH6koEFalgKq7sEFrv5MBz"],["assets/diaz-mode.js?v=integrity-19","sha384-d4n7+1dh48GJCzR8WHElcdnRKjR7G/qEbhY/gkU6NGq25U1148zeWcW8ZHcSqte9"],["assets/reactbits-surfaces.js?v=home-glass-13","sha384-uJaFq7jd0Vl0UMsTDxs0U0JAs+20SlCVbUln3aByf0nvQ2XyfSk51SL6JicuC+G6"],["assets/aurora.js?v=arcade-blue-purple-20261129", "sha384-msVW8OGmJccLG0C+bngorR49Yo9IXi343TcJvja8+Ap6HNN/vU7SnudKWzTv49He"],["assets/bundle-vaulted-home-apps-20261029.js?v=quiet-proxy-health-20261129", "sha384-nMwlYT+NrYzyBf5RG18A98tUZbAbl36jqJbwU15w/rEQvfukDEjL05yAuk2X+X8Y"]]});};</script>
-    <style id="maintenance-styles">
-    :root {
-      color-scheme: dark;
-      --background: oklch(0.13 0.005 270);
-      --text: oklch(0.97 0.003 270);
-      --muted: oklch(0.62 0.01 270);
-      --violet: oklch(0.72 0.17 285);
-      --sky: oklch(0.8 0.12 220);
-      --line: rgb(255 255 255 / 9%);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--background);
-      color: var(--text);
-    }
-    * { box-sizing: border-box; }
-    html, body { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
-    body { min-height: 100svh; overflow: hidden; background: var(--background); }
-    #vaulted-maintenance { position: fixed; inset: 0; z-index: 2147483647; overflow: hidden; background: var(--background); }
-    .page { position: relative; isolation: isolate; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: 100%; height: 100%; min-height: 100svh; padding: 30px clamp(22px, 4.8vw, 72px) 24px; overflow: hidden; }
-    .grid, .glow { position: absolute; z-index: 0; pointer-events: none; }
-    .grid { inset: 0; opacity: .7; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, #000 27%, transparent 82%); mask-image: radial-gradient(ellipse at center, #000 0%, #000 27%, transparent 82%); animation: grid-drift 36s linear infinite; }
-    .glow { width: min(600px, 90vw); aspect-ratio: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in oklch, var(--violet) 25%, transparent) 0%, color-mix(in oklch, var(--violet) 11%, transparent) 38%, transparent 72%); filter: blur(40px); }
-    .topbar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 26px; color: var(--muted); font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .brand { letter-spacing: .3em; text-transform: uppercase; }
-    .status { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 12px var(--violet); animation: breathe 2s ease-in-out infinite; }
-    .center { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; padding: 24px 0; text-align: center; }
-    .badge { display: inline-flex; align-items: center; min-height: 30px; margin-bottom: 27px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: rgb(255 255 255 / 3%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--muted); font: 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .16em; }
-    h1 { margin: 0; font-size: clamp(48px, 7.2vw, 72px); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; }
-    h1 span { display: block; color: transparent; background: linear-gradient(100deg, var(--violet) 5%, var(--sky) 96%); background-clip: text; -webkit-background-clip: text; }
-    .message { max-width: 28rem; margin: 20px 20px 0; color: var(--muted); font-size: clamp(16px, 2vw, 18px); line-height: 1.65; }
-    .progress { position: relative; width: 256px; height: 1px; margin-top: 34px; overflow: hidden; background: var(--line); }
-    .progress-bar { position: absolute; inset: 0 auto 0 0; width: 33.333%; background: var(--violet); box-shadow: 0 0 12px color-mix(in oklch, var(--violet) 70%, transparent); animation: travel 1.8s ease-in-out infinite; }
-    footer { position: relative; z-index: 1; padding-top: 12px; color: var(--muted); text-align: center; font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-    @keyframes travel { from { transform: translateX(0); } to { transform: translateX(200%); } }
-    @keyframes grid-drift { from { background-position: 0 0, 0 0; } to { background-position: 64px 64px, 64px 64px; } }
-    @media (max-width: 520px) { .page { padding-top: 22px; padding-bottom: 18px; } .center { padding: 36px 0; } .badge { margin-bottom: 23px; } .message { margin-top: 17px; } .progress { margin-top: 29px; } }
-    @media (prefers-reduced-motion: reduce) { .status-dot, .progress-bar { animation-duration: 8s; } .grid { animation: none; } }
-  </style>
+    <script>window.__vaultedStartApp = function(){(function(r){var d="cherri_cdn_down",h=document,j=(r.cdn.match(/@([^/]+)\/$/)||[])[1]||"",_=r.cdn?[r.cdn].concat(r.mirrors.map(function(e){return e.replace("{ref}",j)})):[],o=[""],l="";function y(){try{var e=JSON.parse(localStorage.getItem(d)||"null");if(e&&e.down&&Date.now()-e.at<r.ttl)return e}catch{}return{at:Date.now(),down:[]}}function w(e){var t=_.indexOf(e);if(!(t<0)){var n=y();n.down.indexOf(t)<0&&n.down.push(t);var s=JSON.stringify(n);try{localStorage.setItem(d,s)}catch{}try{caches.open("cherri-shell").then(function(i){return i.put(new URL("cdn-down",location.href).href,new Response(s))})}catch{}}}function k(e){w(e),o=o.filter(function(t){return t!==e}),l===e&&(l=o[0]),window.__cherriAssets=l}function v(e,t,n,s,i){var m=l,u=h.createElement(e);for(var S in s)u[S]=s[S];(e==="script"||s.as==="script")&&(u.fetchPriority="high"),m&&n&&(u.integrity=n,u.crossOrigin="anonymous"),u.onload=function(){i&&i()},u.onerror=function(){u.remove(),m?(k(m),v(e,t,n,s,i)):i&&i()},u[e==="link"?"href":"src"]=m+t,h.head.appendChild(u)}function g(e){e>=r.js.length||v("script",r.js[e][0],r.js[e][1],{},function(){g(e+1)})}function O(){l=o[0],window.__cherriAssets=l;var e;for(e=0;e<r.css.length;e++)v("link",r.css[e][0],r.css[e][1],{rel:"stylesheet"});for(e=0;e<r.js.length;e++)v("link",r.js[e][0],r.js[e][1],{rel:"preload",as:"script"});h.readyState==="loading"?h.addEventListener("DOMContentLoaded",function(){g(0)}):g(0)}function x(){var e=navigator.serviceWorker;if(!(!r.latest||e&&e.controller)){try{if(Date.now()-Number(localStorage.getItem(d+"_reload"))<6e5)return}catch{return}fetch(r.latest,{cache:"no-store"}).then(function(t){return t.ok?t.text():r.stamp}).then(function(t){if(t.trim()!==r.stamp){try{localStorage.setItem(d+"_reload",String(Date.now()))}catch{}return fetch(location.href,{cache:"reload"})}}).catch(function(){})}}var D=y().down,a=_.filter(function(e,t){return D.indexOf(t)<0});if(!a.length)return O();setTimeout(x,3e3);var b=new AbortController,c=a.map(function(){return 0}),f=!1;function p(e){if(!f){for(var t=0;t<a.length;t++){if(c[t]===0&&!e)return;if(c[t]===1)break}if(f=!0,e)for(t=0;t<a.length;t++)c[t]!==1&&w(a[t]);o=a.filter(function(n,s){return c[s]===1}).concat([""]),O()}}setTimeout(function(){if(!f)p(!0);else for(var e=0;e<a.length;e++)c[e]!==1&&w(a[e]);b.abort()},r.wait),a.forEach(function(e,t){fetch(e+r.probe,{signal:b.signal,cache:"no-store"}).then(function(n){return n.ok?n.text():""}).then(function(n){if(c[t]=/^[0-9a-f]{16}$/.test(n.trim())?1:2,!f)return p(!1);c[t]===1&&o.indexOf(e)<0&&o.splice(o.length-1,0,e)},function(){c[t]=2,f||p(!1)})})})({"cdn":"","mirrors":[],"probe":"build.txt","latest":"build.txt","stamp":"2026112900000047","wait":2500,"ttl":21600000,"css":[["assets/vaulted-home-logo.css?v=remove-construction-single-tm-20261129", "sha384-z2mQc9nxUM7hXYwlJuNH8QbPYHU1Hqe4wRdPiAOVACzSPKGp9f2cPpD7jqv8p340"]],"js":[["assets/vaulted-music-player.js?v=integrity-17","sha384-Iuv6F/mJ9Efp390O/LqYMdRiFRL1OBY6VHw4DlbHhF0RqoEAu0SVI5fi2wec9izd"],["cfvi4/szst2w-20261020.js","sha384-ero1toICukQo7ocK0O04ZaGNmNvup9RwCKnzufJzntzvwq2aJh+S6r2Yu6wfeKCK"],["6m9rd/ybnwpk.js","sha384-BhhDA1OeBRnVFywdW2ACw5YFy2uDbhZGRG8/S9Jskv7p0OC5YLd7+wgk4/+mIHcl"],["assets/vaulted-neon-accounts.js?v=integrity-17","sha384-AVCVnH80KpUbCqIRgmkQ/oN8OJQyc4kYyTOs9+0ZnEx6qpyFeQHYWzoKfsT6Kjv9"],["assets/apps-catalog.js","sha384-HnpHn8CB+aftqmzWCPQUi2LE5o2J2klFrEcfczDYTtlHt9k45GF8Agzcq+N2D/QP"],["assets/vaulted-language.js?v=integrity-17","sha384-hwVfIOugZQlG15FLCSqTOtmyS6BMOAiaVIXVqYd30IsH6koEFalgKq7sEFrv5MBz"],["assets/diaz-mode.js?v=integrity-19","sha384-d4n7+1dh48GJCzR8WHElcdnRKjR7G/qEbhY/gkU6NGq25U1148zeWcW8ZHcSqte9"],["assets/reactbits-surfaces.js?v=home-glass-13","sha384-uJaFq7jd0Vl0UMsTDxs0U0JAs+20SlCVbUln3aByf0nvQ2XyfSk51SL6JicuC+G6"],["assets/aurora.js?v=arcade-blue-purple-20261129", "sha384-msVW8OGmJccLG0C+bngorR49Yo9IXi343TcJvja8+Ap6HNN/vU7SnudKWzTv49He"],["assets/bundle-vaulted-home-apps-20261029.js?v=remove-construction-single-tm-20261129", "sha384-zLLwiAqRgdKaEQ5AcDO3DddY/Ida6cHGWsuk+SGKPka5Y0UvUHzzvtoWWe5vhDkb"]]});};</script>
   </head>
   <body>
-
-    <section id="vaulted-maintenance" aria-labelledby="maintenance-title" aria-describedby="maintenance-message">
-      <div class="grid" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
-      <div class="page">
-        <header class="topbar"><span class="brand">VAULTED</span><span class="status"><i class="status-dot" aria-hidden="true"></i>Building</span></header>
-        <div class="center">
-          <div class="badge">UNDER CONSTRUCTION</div>
-          <h1 id="maintenance-title">Something new is <span>on the way.</span></h1>
-          <p id="maintenance-message" class="message">There isn't an exact time for when this will be done, but hopefully it'll be quick. Check back soon.</p>
-          <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
-        </div>
-        <footer>© <span id="maintenance-year">2026</span> — All rights reserved</footer>
-      </div>
-    </section>
-    <main id="_jig29al" inert aria-hidden="true" style="display:none"><div style="position:fixed;left:0;right:0;top:calc(50% + 26px);display:flex;flex-direction:column;align-items:center;gap:12px;font:500 12px system-ui,sans-serif;letter-spacing:.01em;color:var(--text-muted,#888)"><style>@keyframes boot-in{from{opacity:0;transform:translateY(-22px) scale(.9)}}@keyframes boot-run{from{transform:translateX(-110%)}to{transform:translateX(310%)}}@media (prefers-reduced-motion:reduce){main>img,main>div>div>div{animation:none!important}}
+    <main id="_jig29al"><div style="position:fixed;left:0;right:0;top:calc(50% + 26px);display:flex;flex-direction:column;align-items:center;gap:12px;font:500 12px system-ui,sans-serif;letter-spacing:.01em;color:var(--text-muted,#888)"><style>@keyframes boot-in{from{opacity:0;transform:translateY(-22px) scale(.9)}}@keyframes boot-run{from{transform:translateX(-110%)}to{transform:translateX(310%)}}@media (prefers-reduced-motion:reduce){main>img,main>div>div>div{animation:none!important}}
       html { font-size:90%; }</style></style><img src="./assets/vault.svg" alt="" aria-hidden="true" style="width:52px;height:52px;object-fit:contain;animation:boot-in .55s ease-out both;filter:drop-shadow(0 1px 5px #fff4)"><div style="width:112px;height:3px;border-radius:3px;overflow:hidden;background:var(--border-2,#8883)"><div style="width:40%;height:100%;border-radius:3px;background:var(--accent,#888);animation:boot-run 1.1s cubic-bezier(.45,0,.25,1) infinite"></div></div><span>Loadingâ€¦</span></div><script>(function(){try{var l=document.currentScript.previousElementSibling,s=l.lastElementChild;l.previousElementSibling||(l.style.top="calc(50% - 14px)");var t=0,r=0,d=!1,u=!1,f={},h=function(){var n=0,e=0,v={};return document.querySelectorAll('script[src],link[rel="modulepreload"],link[rel="stylesheet"]').forEach(function(g){var c=g.src||g.href;!c||v[c]||(v[c]=1,e++,f[c]&&n++)}),e&&(n<e||t<=e)?n+"/"+e:t+" done"},o=function(){var n=r>1048576?(r/1048576).toFixed(1)+" MB":r>1024?Math.round(r/1024)+" KB":"";s.textContent=d?"A file didn't load. Check your connection, then reload.":t?(u?"Still loading files \xB7 ":"Loading files \xB7 ")+h()+(n?" \xB7 "+n:""):u?"Still connecting\u2026":"Connecting\u2026"},a=function(){return!0},i=window.PerformanceObserver&&new PerformanceObserver(function(n){a()&&(n.getEntries().forEach(function(e){t++,f[e.name]=1,r+=e.transferSize||e.encodedBodySize||0}),o())}),m=function(n){var e=n.target;!e||e.tagName!=="SCRIPT"&&e.tagName!=="LINK"||!a()||(d=!0,o())},S=setTimeout(function(){a()&&(u=!0,o())},8e3),p=function(){i&&i.disconnect(),clearTimeout(S),removeEventListener("error",m,!0)};i&&i.observe({type:"resource",buffered:!0}),addEventListener("error",m,!0),o()}catch{}})();</script></main>
-
-    <script>
-      (() => {
-        const code = "imgayfordiaz";
-        const storageKey = "vaulted-construction-open";
-        try { localStorage.removeItem(storageKey); } catch {}
-        const year = document.getElementById("maintenance-year");
-        if (year) year.textContent = String(new Date().getFullYear());
-        const openSite = () => {
-          document.getElementById("vaulted-maintenance")?.remove();
-          document.getElementById("maintenance-styles")?.remove();
-          const root = document.getElementById("_jig29al");
-          root?.removeAttribute("inert");
-          root?.removeAttribute("aria-hidden");
-          if (root) root.style.display = "";
-          document.title = "vaulted";
-          window.__vaultedStartApp?.();
-        };
-        let typed = "";
-        document.addEventListener("keydown", event => {
-          if (event.ctrlKey || event.altKey || event.metaKey || event.key.length !== 1) return;
-          typed = (typed + event.key.toLowerCase()).slice(-code.length);
-          if (typed === code) { event.preventDefault(); openSite(); }
-        }, true);
-      })();
-    </script>
-
-  </body>
+    <script>window.__vaultedStartApp?.();</script>
+</body>
 </html>

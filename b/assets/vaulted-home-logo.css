@@ -2412,3 +2412,8 @@
 .vaulted-topnav-shell > .vaulted-browser-toolbar { height:49px!important; min-height:49px!important; max-height:49px!important; }
 .home-page .home-title { font-size:clamp(43px,5.85vw,65px)!important; }
 .home-page .home-search { max-width:612px!important; }
+
+/* Keep the only TM attached to the moving wordmark; suppress the duplicate title mark. */
+:host(.vaulted-home-active) .home-page .home-title::after { content:none!important; display:none!important; }
+.home-page .home-title-text::after { content:"\2122"!important; display:block!important; position:absolute!important; top:.04em!important; right:-.34em!important; bottom:auto!important; margin:0!important; font-size:.19em!important; font-weight:700!important; line-height:1!important; white-space:nowrap!important; pointer-events:none!important; z-index:5!important; color:#f4f1ff!important; -webkit-text-fill-color:#f4f1ff!important; background:none!important; background-image:none!important; }
+.home-page .home-title-text > .home-title-trademark { display:none!important; }
