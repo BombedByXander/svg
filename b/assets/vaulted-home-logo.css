@@ -2552,3 +2552,79 @@
   .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button > span:first-of-type { color: var(--text-muted) !important; }
   .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button[aria-current="page"] > span:first-of-type { color: var(--bg-base) !important; }
 }
+
+/* Desktop Settings navigation: clean rows, a neutral selected state, one search outline. */
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > label:has(input[aria-label="Search settings"]) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  height: 40px !important;
+  padding: 0 12px !important;
+  border: 1px solid color-mix(in srgb,var(--bright-text) 13%,transparent) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb,var(--bright-text) 3%,var(--bg-base)) !important;
+  box-shadow: none !important;
+}
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > label:has(input[aria-label="Search settings"]):focus-within {
+  border-color: color-mix(in srgb,var(--bright-text) 38%,transparent) !important;
+}
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > label:has(input[aria-label="Search settings"]) > input {
+  width: 0 !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav { gap: 4px !important; }
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  color: color-mix(in srgb,var(--bright-text) 72%,var(--text-muted)) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  transition: background-color .12s ease,color .12s ease,border-color .12s ease !important;
+}
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button:hover:not([aria-current="page"]) {
+  border-color: color-mix(in srgb,var(--bright-text) 8%,transparent) !important;
+  background: color-mix(in srgb,var(--bright-text) 6%,transparent) !important;
+  color: var(--bright-text) !important;
+}
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button[aria-current="page"] {
+  border-color: color-mix(in srgb,var(--bright-text) 76%,transparent) !important;
+  background: #f2f2f4 !important;
+  color: #17171a !important;
+  box-shadow: 0 2px 7px #0002 !important;
+}
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button[aria-current="page"] > div:first-child { display: none !important; }
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button > span:first-of-type {
+  display: grid !important;
+  place-items: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 7px !important;
+  background: color-mix(in srgb,var(--bright-text) 7%,transparent) !important;
+  color: var(--text-muted) !important;
+}
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button[aria-current="page"] > span:first-of-type {
+  background: #17171a12 !important;
+  color: #242428 !important;
+}
+.max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button:focus-visible {
+  outline: 2px solid color-mix(in srgb,var(--bright-text) 48%,transparent) !important;
+  outline-offset: 2px !important;
+}
