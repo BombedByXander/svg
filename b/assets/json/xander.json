@@ -4651,7 +4651,7 @@
   },
   {
     "name": "GTA Advance",
-    "img": "./assets/media/games/gta-advance-cover.jpg",
+    "img": "https://selenite.cc/resources/semag/advgta/cover.png",
     "url": "https://selenite.cc/resources/semag/advgta/index.html",
     "store": "xander"
   },
