@@ -2436,3 +2436,60 @@
 
 /* Center the browser address field in the page area beside the fixed sidebar. */
 @media(min-width:681px){.vaulted-browser-toolbar>.vaulted-urlbar{left:calc(50% + 108px)!important}}
+
+/* Sidebar hover states stay still; retain the color feedback and glass surface. */
+.vaulted-topnav,
+.vaulted-topnav *,
+.vaulted-topnav *::before,
+.vaulted-topnav *::after {
+  transition: none !important;
+}
+.vaulted-topnav :is(.vaulted-side-shortcuts > button,.vaulted-sidebar-tab,.vaulted-sidebar-tab button,.vaulted-nav-item > button,.vaulted-sidebar-collapse):hover,
+.vaulted-topnav :is(.vaulted-side-shortcuts > button,.vaulted-sidebar-tab,.vaulted-sidebar-tab button,.vaulted-nav-item > button,.vaulted-sidebar-collapse):hover > :is(svg,img) {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+}
+
+/* Settings should respond to its app pane width, not the whole browser width. */
+.max-w-5xl:has(> h1) {
+  container: vaulted-settings / inline-size;
+}
+@container vaulted-settings (max-width: 640px) {
+  .max-w-5xl:has(> h1) > h1 { height: auto !important; font-size: 32px !important; line-height: 1.1 !important; }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 {
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    overflow: auto !important;
+  }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    gap: 10px !important;
+    padding: 0 !important;
+  }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 2px 1px 7px !important;
+  }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button { flex: 0 0 auto !important; }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :last-child {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: visible !important;
+  }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :last-child > div,
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :last-child > div > section { width: 100% !important; max-width: none !important; }
+  .max-w-5xl:has(> h1) .grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)) !important; }
+}
