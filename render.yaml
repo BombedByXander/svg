@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: vaulted-movies-api
+    runtime: docker
+    rootDir: services/movies-api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: TMDB_API_KEY
+        sync: false

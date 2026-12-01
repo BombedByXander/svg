@@ -6,6 +6,10 @@ Static site files for vaulted. The app and its bundled scripts, styles, fonts, a
 
 The repository includes a Cloudflare Workers configuration. Follow [`CLOUDFLARE_WORKERS.md`](CLOUDFLARE_WORKERS.md) to publish the app at a stable `workers.dev` URL and enable deployment from GitHub pushes.
 
+## Movies tab
+
+The Movies tab uses the self-hosted [x8rr/movies](https://github.com/x8rr/movies) player. Deploy `render.yaml` as a Render Blueprint, enter `TMDB_API_KEY` in Render's secret prompt, then set the resulting HTTPS service URL as `MOVIES_API_URL` in the Cloudflare Pages/Worker environment. The browser calls the same-origin `/movies-api` proxy; the TMDB key stays on the API service. The Render free plan may sleep while idle.
+
 The app files are served from `b/` at the Worker root. `wrangler.toml` configures this as a static-assets Single Page Application; no build command is required.
 
 The previous jsDelivr SVG entry point remains available:
