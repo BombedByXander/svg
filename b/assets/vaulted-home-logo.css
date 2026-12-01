@@ -2428,3 +2428,7 @@
 .home-page .home-time-card .home-analog-clock text,:host(.vaulted-home-active) .home-page .home-time-card .home-analog-clock text{fill:#ededf0!important}
 .home-page .home-time-card .home-analog-clock line,:host(.vaulted-home-active) .home-page .home-time-card .home-analog-clock line{stroke:#e4e4e8!important}
 @media(max-width:640px){.home-page .home-time-card,:host(.vaulted-home-active) .home-page .home-time-card{min-height:76px!important}}
+
+
+/* Keep the URL field centered in the full toolbar at compact viewport widths. */
+@media(max-width:600px){.vaulted-browser-toolbar>.vaulted-urlbar{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;flex:none!important;width:min(var(--urlbar-width,260px),calc(100vw - 84px))!important;max-width:calc(100vw - 84px)!important;min-width:0!important;z-index:2!important}.vaulted-browser-toolbar>.vaulted-toolbar-right{margin-left:auto!important}}
