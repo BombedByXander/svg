@@ -2493,3 +2493,62 @@
   .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :last-child > div > section { width: 100% !important; max-width: none !important; }
   .max-w-5xl:has(> h1) .grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)) !important; }
 }
+
+/* Give the compact Settings controls a deliberate grid instead of cramped pills. */
+@container vaulted-settings (max-width: 640px) {
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > label:has(input[aria-label="Search settings"]) {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    height: 42px !important;
+    padding: 0 12px !important;
+    border: 1px solid color-mix(in srgb,var(--bright-text) 12%,transparent) !important;
+    border-radius: 12px !important;
+    background: color-mix(in srgb,var(--bg-2-base) 82%,transparent) !important;
+  }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > label:has(input[aria-label="Search settings"]) > input {
+    width: 0 !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit,minmax(104px,1fr)) !important;
+    gap: 7px !important;
+    overflow: visible !important;
+    padding: 1px 0 3px !important;
+  }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    padding: 0 10px !important;
+    border: 1px solid color-mix(in srgb,var(--bright-text) 9%,transparent) !important;
+    border-radius: 11px !important;
+    background: color-mix(in srgb,var(--bg-2-base) 58%,transparent) !important;
+    color: var(--text) !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button[aria-current="page"] {
+    border-color: color-mix(in srgb,var(--bright-text) 72%,transparent) !important;
+    background: var(--bright-text) !important;
+    color: var(--bg-base) !important;
+    box-shadow: 0 2px 8px #0002 !important;
+  }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button[aria-current="page"] > div:first-child { display: none !important; }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button > span:first-of-type { color: var(--text-muted) !important; }
+  .max-w-5xl:has(> h1) > .flex.min-h-0.flex-1 > :first-child > nav > button[aria-current="page"] > span:first-of-type { color: var(--bg-base) !important; }
+}
