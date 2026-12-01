@@ -4638,15 +4638,15 @@
     "store": "xander"
   },
   {
-    "name": "GTA San Andreas",
-    "img": "./assets/media/games/truffled/gtasan-84442658.webp",
-    "url": "https://truffled.lol/games/gtasan/index.html",
-    "store": "xander"
-  },
-  {
     "name": "GTA Vice City, Webport",
     "img": "./assets/media/games/truffled/vice-4d0755b0.webp",
     "url": "https://truffled.lol/games/vicecity/index.html",
+    "store": "xander"
+  },
+  {
+    "name": "GTA San Andreas",
+    "img": "./assets/media/games/truffled/gtasan-84442658.webp",
+    "url": "https://truffled.lol/games/gtasan/index.html",
     "store": "xander"
   },
   {
@@ -6468,15 +6468,15 @@
     "store": "xander"
   },
   {
-    "name": "GTA V",
-    "img": "./assets/media/games/gta-v-fiveplay.png",
-    "url": "https://bigpicture.playtab.fun/play/gta-5?bp=1",
-    "store": "xander"
-  },
-  {
     "name": "GTA IV",
     "img": "./assets/media/games/gta4-steam.jpg",
     "url": "https://gta4.fiveplay.lol/",
+    "store": "xander"
+  },
+  {
+    "name": "GTA V",
+    "img": "./assets/media/games/gta-v-fiveplay.png",
+    "url": "https://bigpicture.playtab.fun/play/gta-5?bp=1",
     "store": "xander"
   },
   {
