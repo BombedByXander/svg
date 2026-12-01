@@ -2432,3 +2432,7 @@
 
 /* Keep the URL field centered in the full toolbar at compact viewport widths. */
 @media(max-width:600px){.vaulted-browser-toolbar>.vaulted-urlbar{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;flex:none!important;width:min(var(--urlbar-width,260px),calc(100vw - 84px))!important;max-width:calc(100vw - 84px)!important;min-width:0!important;z-index:2!important}.vaulted-browser-toolbar>.vaulted-toolbar-right{margin-left:auto!important}}
+
+
+/* Center the browser address field in the page area beside the fixed sidebar. */
+@media(min-width:681px){.vaulted-browser-toolbar>.vaulted-urlbar{left:calc(50% + 108px)!important}}
