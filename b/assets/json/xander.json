@@ -4622,13 +4622,13 @@
   {
     "name": "GTA I",
     "img": "./assets/media/games/truffled/gta-8f6c807d.webp",
-    "url": "https://truffled.lol/games/gta/index.html",
+    "url": "https://selenite.cc/resources/semag/gta1/index.html",
     "store": "xander"
   },
   {
     "name": "GTA II",
     "img": "./assets/media/games/truffled/gta2-d2f1f881.webp",
-    "url": "https://truffled.lol/games/gta2/index.html",
+    "url": "https://selenite.cc/resources/semag/gta2/index.html",
     "store": "xander"
   },
   {
@@ -4647,6 +4647,12 @@
     "name": "GTA San Andreas",
     "img": "./assets/media/games/truffled/gtasan-84442658.webp",
     "url": "https://truffled.lol/games/gtasan/index.html",
+    "store": "xander"
+  },
+  {
+    "name": "GTA Advance",
+    "img": "./assets/media/games/gta-advance-cover.jpg",
+    "url": "https://selenite.cc/resources/semag/advgta/index.html",
     "store": "xander"
   },
   {
