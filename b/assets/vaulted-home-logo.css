@@ -2628,3 +2628,59 @@
   outline: 2px solid color-mix(in srgb,var(--bright-text) 48%,transparent) !important;
   outline-offset: 2px !important;
 }
+
+/* ==== vaulted polish (20261202) ====
+   One accent color taken from the invaders, a bigger greeting, and fixes for
+   clipped / overlapping text. Appended last, with boosted selectors, because the
+   app injects its own !important styles after this file.
+   Remove everything from this comment down to undo. */
+
+/* One accent: purple + blue from the invader sprites. */
+html:root[data-theme="mono"]{--accent:#b565e8;--accent-2:#5a86ee;--accent-glow:#b565e8aa}
+:host(.vaulted-home-active.vaulted-home-active.vaulted-home-active){--accent:#b565e8!important;--accent-2:#5a86ee!important;--accent-glow:#b565e8aa!important;--border:#b565e82e!important;--border-2:#b565e822!important}
+
+/* Sidebar labels were clipped: 12px text in a 12px line box with overflow:hidden
+   cut the bottom of letters like g, y and p. Give the line room and pull the
+   extra space back with a negative margin so nothing moves. */
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav.vaulted-topnav .vaulted-nav-item>button>span,
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-tab.vaulted-sidebar-tab>button:first-child>span{line-height:1.45!important;padding-block:.2em!important;margin-block:-.2em!important}
+
+/* Active tab / current page: accent tint instead of a flat white or lime block. */
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-tab.vaulted-sidebar-tab.is-active{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 34%,#101318),color-mix(in srgb,var(--accent-2) 30%,#101318))!important;color:#fff!important;border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important;border-left:3px solid var(--accent)!important;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 26%,transparent),inset 0 1px 0 #ffffff1f!important}
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-nav-item.vaulted-nav-item>button[aria-current=page]{border-color:color-mix(in srgb,var(--accent) 45%,transparent)!important;background:color-mix(in srgb,var(--accent) 16%,transparent)!important;color:#fff!important;box-shadow:inset 3px 0 var(--accent)!important}
+
+/* Hover and focus states use the accent too. */
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-nav-item.vaulted-nav-item>button:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)!important;border-color:color-mix(in srgb,var(--accent) 30%,transparent)!important;color:#fff!important}
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-browser-toolbar.vaulted-browser-toolbar button:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)!important;color:#fff!important}
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-urlbar.vaulted-urlbar:focus-within{border-color:color-mix(in srgb,var(--accent) 70%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)!important}
+
+/* Greeting: bigger, solid gradient text instead of a faint grey line, with room around it. */
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting{margin-top:20px!important;max-width:min(680px,calc(100vw - 24px))!important;padding:0 12px!important;font-size:clamp(18px,1.5vw + 8px,26px)!important;font-weight:650!important;line-height:1.35!important;letter-spacing:.005em!important;background-image:linear-gradient(90deg,#fff,color-mix(in srgb,var(--accent) 45%,#fff) 55%,color-mix(in srgb,var(--accent-2) 60%,#fff))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;filter:none!important;text-shadow:none!important}
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search{margin-top:36px!important}
+
+/* Search bar: accent glow, stronger on focus; submit button uses the accent gradient. */
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search{border-color:color-mix(in srgb,var(--accent) 40%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 10%,transparent),0 0 30px color-mix(in srgb,var(--accent) 18%,transparent)!important;transition:border-color .2s,box-shadow .2s}
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search:focus-within{border-color:color-mix(in srgb,var(--accent) 85%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent),0 0 40px color-mix(in srgb,var(--accent) 32%,transparent)!important}
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search button[type=submit]{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:#fff!important;box-shadow:0 0 16px color-mix(in srgb,var(--accent) 45%,transparent)!important}
+
+/* The form already shows the accent focus ring, so drop the input's own bright outline. */
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search input:focus,
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search input:focus-visible{outline:none!important;box-shadow:none!important}
+
+/* Quick-link chips: accent border and glow on hover. */
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-feature-links button:hover{border-color:color-mix(in srgb,var(--accent) 70%,transparent)!important;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 28%,transparent)!important;background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
+
+/* Clock card: the date ran into the analog clock face. Make the card wider,
+   keep text clear of the clock, and never wrap the date. Desktop widths only;
+   small screens keep the original layout. */
+@media(min-width:641px){
+  .home-page .home-status-row-widget:has(.home-time-card),
+  :host(.vaulted-home-active) .home-page .home-status-row-widget:has(.home-time-card){width:252px!important}
+  .home-page .home-time-card,
+  :host(.vaulted-home-active) .home-page .home-time-card{padding-right:84px!important}
+  .home-page .home-time-card .home-clock-meta,
+  :host(.vaulted-home-active) .home-page .home-time-card .home-clock-meta{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+
+/* Footer credit: a little more room from the bottom edge. */
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-credit.home-credit{bottom:18px!important}
