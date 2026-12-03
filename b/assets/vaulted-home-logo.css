@@ -2714,3 +2714,23 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
   .vaulted-browser-toolbar [aria-label="Open in a new window"]{order:21!important}
   .vaulted-browser-toolbar [aria-label="Fullscreen"]{order:22!important}
 }
+
+
+/* Reference inspired workspace rail: tabs first, divider, navigation, collapse at the foot. */
+.glass-shell.vaulted-topnav-shell > .vaulted-topnav{width:224px!important;min-width:224px!important;max-width:224px!important;flex:0 0 224px!important;padding:10px 14px 12px!important}
+.vaulted-topnav::before{content:none!important;display:none!important}
+.vaulted-topnav>.vaulted-sidebar-tabs{margin:0!important;max-height:30vh!important}
+.vaulted-topnav>.vaulted-sidebar-divider:nth-child(3){display:block!important;flex:1 1 auto!important;min-height:30px!important;margin:8px 0 0!important;border:0!important;background:linear-gradient(to bottom,transparent calc(100% - 1px),color-mix(in srgb,var(--bright-text) 16%,transparent) calc(100% - 1px))!important}
+.vaulted-topnav>div[data-category]{display:flex!important;flex:1 1 auto!important;min-height:0!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:2px!important;overflow:auto!important;padding:8px 0!important}
+.vaulted-nav-group-divider{width:calc(100% - 8px)!important;margin:8px 4px!important;background:color-mix(in srgb,var(--bright-text) 13%,transparent)!important}
+.vaulted-topnav>.vaulted-sidebar-collapse{display:flex!important;align-items:center!important;justify-content:space-between!important;flex:0 0 36px!important;width:100%!important;height:36px!important;margin:8px 0 0!important;padding:0 10px!important;border:1px solid color-mix(in srgb,var(--bright-text) 10%,transparent)!important;border-radius:9px!important;background:color-mix(in srgb,var(--bright-text) 4%,transparent)!important;color:var(--text-muted)!important;font-family:inherit!important;font-size:12px!important;font-weight:500!important;line-height:1!important;cursor:pointer!important}
+.vaulted-sidebar-collapse:hover{background:color-mix(in srgb,var(--bright-text) 8%,transparent)!important;color:var(--bright-text)!important}
+.vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-sidebar-collapse{display:flex!important;justify-content:center!important;width:36px!important;margin-inline:auto!important;padding:0!important}
+.vaulted-topnav.vaulted-sidebar-collapsed .vaulted-sidebar-collapse span{display:none!important}
+.vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-sidebar-divider:nth-child(3){min-height:12px!important}
+.home-page .home-search.electric-search-border{isolation:auto!important;overflow:hidden!important;width:min(620px,calc(100% - 32px))!important;min-height:50px!important;margin:26px auto 0!important;padding:6px 9px 6px 18px!important;border:1px solid color-mix(in srgb,var(--bright-text) 15%,transparent)!important;border-radius:999px!important;background:color-mix(in srgb,var(--bg-2-base) 82%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--bright-text) 4%,transparent)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+.home-page .home-search.electric-search-border::before,.home-page .home-search>.electric-search-canvas{display:none!important}
+.home-page .home-search:focus-within{border-color:color-mix(in srgb,var(--bright-text) 30%,transparent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--bright-text) 6%,transparent)!important}
+.home-page .home-feature-links{gap:7px!important;margin-top:13px!important}
+.home-page .home-feature-links button{min-height:30px!important;padding:0 12px!important;border-color:color-mix(in srgb,var(--bright-text) 10%,transparent)!important;background:color-mix(in srgb,var(--bg-2-base) 64%,transparent)!important;color:var(--text-muted)!important;font-size:11px!important}
+@media(max-width:700px){.glass-shell.vaulted-topnav-shell>.vaulted-topnav{width:100%!important;min-width:0!important;max-width:none!important;flex-basis:auto!important}.vaulted-topnav>.vaulted-sidebar-divider:nth-child(3){flex:0 0 14px!important;min-height:14px!important}.vaulted-topnav>div[data-category]{flex:0 1 auto!important}.vaulted-sidebar-collapse{margin-top:auto!important}}
