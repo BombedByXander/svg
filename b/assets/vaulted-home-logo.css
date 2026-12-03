@@ -2777,3 +2777,12 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 :host(.vaulted-home-active) #f .kq{position:absolute!important;right:-22px!important;top:-27px!important;z-index:2!important;display:block!important;width:42px!important;height:42px!important;pointer-events:none!important}
 :host(.vaulted-home-active) #f .kq img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;user-select:none!important;filter:drop-shadow(0 3px 7px rgb(0 0 0/.28))!important}
 @media(max-width:600px){:host(.vaulted-home-active) #f.searchbar{width:min(620px,calc(100% - 28px))!important;min-height:54px!important;gap:9px!important;padding:7px 7px 7px 15px!important}:host(.vaulted-home-active) #f .sb-btn{width:38px!important;height:38px!important}:host(.vaulted-home-active) #f .kq{right:-12px!important;top:-24px!important;width:34px!important;height:34px!important}}
+
+/* Date above the wordmark: explicit weekday-first order and a little breathing room. */
+.home-page .home-title{padding-top:36px!important}
+.home-page .home-title::before{font-size:12px!important;line-height:18px!important}
+@media(max-width:600px){.home-page .home-title{padding-top:32px!important}}
+/* Keep the workspace navigation visible in a genuinely narrow collapsed rail. */
+.vaulted-topnav{display:flex!important;flex-direction:column!important;align-self:stretch!important;height:100%!important;min-height:0!important;box-sizing:border-box!important}
+.vaulted-topnav>.vaulted-sidebar-collapse{margin-top:auto!important;flex:0 0 36px!important}
+.vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-sidebar-collapse{margin:auto auto 4px!important}
