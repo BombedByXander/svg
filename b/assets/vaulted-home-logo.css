@@ -2636,8 +2636,8 @@
    Remove everything from this comment down to undo. */
 
 /* One accent: purple + blue from the invader sprites. */
-html:root[data-theme="mono"]{--accent:#b565e8;--accent-2:#5a86ee;--accent-glow:#b565e8aa}
-:host(.vaulted-home-active.vaulted-home-active.vaulted-home-active){--accent:#b565e8!important;--accent-2:#5a86ee!important;--accent-glow:#b565e8aa!important;--border:#b565e82e!important;--border-2:#b565e822!important}
+html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#a45cf2aa}
+:host(.vaulted-home-active.vaulted-home-active.vaulted-home-active){--accent:#a45cf2!important;--accent-2:#a45cf2!important;--accent-glow:#a45cf2aa!important;--border:#a45cf22e!important;--border-2:#a45cf222!important}
 
 /* Sidebar labels were clipped: 12px text in a 12px line box with overflow:hidden
    cut the bottom of letters like g, y and p. Give the line room and pull the
@@ -2646,7 +2646,7 @@ html:root[data-theme="mono"]{--accent:#b565e8;--accent-2:#5a86ee;--accent-glow:#
 :host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-tab.vaulted-sidebar-tab>button:first-child>span{line-height:1.45!important;padding-block:.2em!important;margin-block:-.2em!important}
 
 /* Active tab / current page: accent tint instead of a flat white or lime block. */
-:host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-tab.vaulted-sidebar-tab.is-active{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 34%,#101318),color-mix(in srgb,var(--accent-2) 30%,#101318))!important;color:#fff!important;border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important;border-left:3px solid var(--accent)!important;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 26%,transparent),inset 0 1px 0 #ffffff1f!important}
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-tab.vaulted-sidebar-tab.is-active{background:color-mix(in srgb,var(--accent) 30%,#101318)!important;color:#fff!important;border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important;border-left:3px solid var(--accent)!important;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 26%,transparent),inset 0 1px 0 #ffffff1f!important}
 :host(.vaulted-home-active.vaulted-home-active) .vaulted-nav-item.vaulted-nav-item>button[aria-current=page]{border-color:color-mix(in srgb,var(--accent) 45%,transparent)!important;background:color-mix(in srgb,var(--accent) 16%,transparent)!important;color:#fff!important;box-shadow:inset 3px 0 var(--accent)!important}
 
 /* Hover and focus states use the accent too. */
@@ -2657,7 +2657,7 @@ html:root[data-theme="mono"]{--accent:#b565e8;--accent-2:#5a86ee;--accent-glow:#
 /* Greeting: same liquid-glass treatment as the vaulted wordmark (mounted by the
    bundle, see .vaulted-greeting-glass-host below). The gradient is only a fallback
    for when the glass cannot render. 3px smaller than the first polish pass. */
-:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting{margin-top:20px!important;max-width:min(680px,calc(100vw - 24px))!important;padding:0!important;width:fit-content!important;font-size:clamp(15px,1.5vw + 5px,23px)!important;font-weight:650!important;line-height:1.35!important;letter-spacing:.005em!important;background-image:linear-gradient(90deg,#fff,color-mix(in srgb,var(--accent) 45%,#fff) 55%,color-mix(in srgb,var(--accent-2) 60%,#fff))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;filter:none!important;text-shadow:none!important}
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting{margin-top:20px!important;max-width:min(680px,calc(100vw - 24px))!important;padding:0!important;width:fit-content!important;font-size:clamp(15px,1.5vw + 5px,23px)!important;font-weight:650!important;line-height:1.35!important;letter-spacing:.005em!important;background-image:linear-gradient(#fff,#fff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;filter:none!important;text-shadow:none!important}
 /* Identical to the rules that style .vaulted-logo-glass-host on the wordmark. */
 .home-page .home-greeting > .vaulted-greeting-glass-host{position:absolute!important;inset:0!important;z-index:3!important;width:100%!important;height:100%!important;overflow:visible!important;pointer-events:none!important}
 .home-page .vaulted-greeting-glass-host > .glass-surface{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:0!important;overflow:visible!important;pointer-events:none!important}
@@ -2665,14 +2665,14 @@ html:root[data-theme="mono"]{--accent:#b565e8;--accent-2:#5a86ee;--accent-glow:#
 .home-page .vaulted-greeting-glass-host .glass-surface__content{padding:0!important}
 
 /* "New Tab +" button: accent instead of the dark green. */
-:host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-heading.vaulted-sidebar-heading button{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 38%,#12121a),color-mix(in srgb,var(--accent-2) 34%,#12121a))!important;border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important;color:#fff!important;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 24%,transparent)!important;transition:box-shadow .18s,border-color .18s,transform .18s}
-:host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-heading.vaulted-sidebar-heading button:hover{border-color:color-mix(in srgb,var(--accent) 85%,transparent)!important;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 42%,transparent)!important;transform:translateY(-1px)}
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-heading.vaulted-sidebar-heading button{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;box-shadow:0 0 14px color-mix(in srgb,var(--accent) 38%,transparent)!important;transition:box-shadow .18s,border-color .18s,transform .18s}
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-heading.vaulted-sidebar-heading button:hover{background:color-mix(in srgb,var(--accent) 86%,#fff)!important;border-color:color-mix(in srgb,var(--accent) 86%,#fff)!important;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 42%,transparent)!important;transform:translateY(-1px)}
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search{margin-top:36px!important}
 
 /* Search bar: accent glow, stronger on focus; submit button uses the accent gradient. */
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search{border-color:color-mix(in srgb,var(--accent) 40%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 10%,transparent),0 0 30px color-mix(in srgb,var(--accent) 18%,transparent)!important;transition:border-color .2s,box-shadow .2s}
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search:focus-within{border-color:color-mix(in srgb,var(--accent) 85%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent),0 0 40px color-mix(in srgb,var(--accent) 32%,transparent)!important}
-:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search button[type=submit]{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:#fff!important;box-shadow:0 0 16px color-mix(in srgb,var(--accent) 45%,transparent)!important}
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search button[type=submit]{background:#fff!important;color:#0d0d12!important;box-shadow:0 0 14px #ffffff2e!important}
 
 /* The form already shows the accent focus ring, so drop the input's own bright outline. */
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search input:focus,
