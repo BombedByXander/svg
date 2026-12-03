@@ -2779,3 +2779,10 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 .vaulted-topnav{display:flex!important;flex-direction:column!important;align-self:stretch!important;height:100%!important;min-height:0!important;box-sizing:border-box!important}
 .vaulted-topnav>.vaulted-sidebar-collapse{margin-top:auto!important;flex:0 0 36px!important}
 .vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-sidebar-collapse{margin:auto auto 4px!important}
+
+/* Reference tab rail sizing: 118px expanded, with the dedicated 72px collapsed rail preserved. */
+.glass-shell.vaulted-topnav-shell:not(:has(>.vaulted-topnav.vaulted-sidebar-collapsed)){grid-template-columns:118px minmax(0,1fr)!important}
+.glass-shell.vaulted-topnav-shell>.vaulted-topnav:not(.vaulted-sidebar-collapsed){width:118px!important;min-width:118px!important;max-width:118px!important;flex:0 0 118px!important;box-sizing:border-box!important;padding:10px 7px 12px!important}
+@media(max-width:700px){.glass-shell.vaulted-topnav-shell:not(:has(>.vaulted-topnav.vaulted-sidebar-collapsed)){grid-template-columns:118px minmax(0,1fr)!important}.glass-shell.vaulted-topnav-shell>.vaulted-topnav:not(.vaulted-sidebar-collapsed){width:118px!important;min-width:118px!important;max-width:118px!important;flex:0 0 118px!important}}
+/* Keep the greeting visually attached to the Vaulted wordmark as one centered lockup. */
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title+.home-greeting.home-greeting{margin-top:8px!important}
