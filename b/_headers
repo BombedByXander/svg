@@ -1,42 +1,26 @@
-# Cache headers for Cloudflare Workers static assets (served from ./b).
+# Cache headers for Cloudflare static assets (served from ./b).
 # Rules must not overlap: matching rules are merged, so overlaps would stack values.
 #
-# Deliberately NOT listed (they keep Cloudflare's default revalidation so updates
-# are picked up right away): index.html, build.txt, version.json, the service
-# worker (9byt8m-v2.js) and the other top-level scripts.
+# Only fonts, images and media are cached. Scripts, styles, JSON, index.html, the
+# service worker, build.txt and version.json are deliberately NOT listed: this site
+# rewrites those files in place, so letting browsers keep them (even briefly) can
+# mix an old script or stylesheet with a new page and show a half-old version.
+# They keep Cloudflare's default (always revalidate).
 
 # Fonts: filenames carry a content hash, so they never change in place.
 /assets/*.woff2
   Cache-Control: public, max-age=31536000, immutable
 
-# Scripts, styles and wasm: loaded with ?v= or dated names that change per release.
-# Short freshness window plus background refresh avoids a network round trip on
-# repeat visits without pinning users to an old build.
-/assets/*.js
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-/assets/*.mjs
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-/assets/*.css
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-/cfvi4/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-/6m9rd/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-# Images, icons, flags and media (hundreds of small files, rarely edited).
+# Images, icons, flags and media (small files, rarely edited).
 /assets/*.webp
-  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+  Cache-Control: public, max-age=86400
 /assets/*.png
-  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+  Cache-Control: public, max-age=86400
 /assets/*.jpg
-  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+  Cache-Control: public, max-age=86400
 /assets/*.svg
-  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+  Cache-Control: public, max-age=86400
 /assets/*.mp4
-  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+  Cache-Control: public, max-age=86400
 /elements/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
-
-# Data files.
-/assets/json/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400
