@@ -2,8 +2,9 @@ let vaultedAddressCanvas;
 function vaultedSizeAddressBar(input,value){
  const toolbar=input.closest(".vaulted-browser-toolbar"),bar=input.closest(".vaulted-urlbar");if(!toolbar||!bar||!input.isConnected)return;
  const bounds=toolbar.getBoundingClientRect(),center=bounds.left+bounds.width/2,right=toolbar.querySelector(".vaulted-toolbar-right");
- const leftEdge=Math.max(bounds.left+8,...[...toolbar.querySelectorAll(":scope > .vaulted-toolbar-sidebar-toggle,:scope > .vaulted-toolbar-home,:scope > .vaulted-toolbar-history")].map(el=>el.getBoundingClientRect().right));
- const rightEdge=right?.getBoundingClientRect().left??bounds.right-8;
+ const shown=[...toolbar.querySelectorAll("button")].filter(el=>el.getClientRects().length&&!el.closest(".vaulted-urlbar"));
+ const leftEdge=Math.max(bounds.left+8,...shown.map(el=>el.getBoundingClientRect().right).filter(x=>x<=center));
+ const rightEdge=Math.min(bounds.right-8,...shown.map(el=>el.getBoundingClientRect().left).filter(x=>x>center));
  const maximum=Math.max(0,2*(Math.min(center-leftEdge,rightEdge-center)-14));
  const style=getComputedStyle(input),text=String(value||input.placeholder||"");vaultedAddressCanvas??=document.createElement("canvas");const measure=vaultedAddressCanvas.getContext("2d");if(measure)measure.font=style.font;
  const textWidth=(measure?measure.measureText(text).width:text.length*7)+(parseFloat(style.letterSpacing)||0)*Math.max(0,text.length-1);
