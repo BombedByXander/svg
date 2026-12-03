@@ -2654,8 +2654,19 @@ html:root[data-theme="mono"]{--accent:#b565e8;--accent-2:#5a86ee;--accent-glow:#
 :host(.vaulted-home-active.vaulted-home-active) .vaulted-browser-toolbar.vaulted-browser-toolbar button:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)!important;color:#fff!important}
 :host(.vaulted-home-active.vaulted-home-active) .vaulted-urlbar.vaulted-urlbar:focus-within{border-color:color-mix(in srgb,var(--accent) 70%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)!important}
 
-/* Greeting: bigger, solid gradient text instead of a faint grey line, with room around it. */
-:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting{margin-top:20px!important;max-width:min(680px,calc(100vw - 24px))!important;padding:0 12px!important;font-size:clamp(18px,1.5vw + 8px,26px)!important;font-weight:650!important;line-height:1.35!important;letter-spacing:.005em!important;background-image:linear-gradient(90deg,#fff,color-mix(in srgb,var(--accent) 45%,#fff) 55%,color-mix(in srgb,var(--accent-2) 60%,#fff))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;filter:none!important;text-shadow:none!important}
+/* Greeting: same liquid-glass treatment as the vaulted wordmark (mounted by the
+   bundle, see .vaulted-greeting-glass-host below). The gradient is only a fallback
+   for when the glass cannot render. 3px smaller than the first polish pass. */
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting{margin-top:20px!important;max-width:min(680px,calc(100vw - 24px))!important;padding:0!important;width:fit-content!important;font-size:clamp(15px,1.5vw + 5px,23px)!important;font-weight:650!important;line-height:1.35!important;letter-spacing:.005em!important;background-image:linear-gradient(90deg,#fff,color-mix(in srgb,var(--accent) 45%,#fff) 55%,color-mix(in srgb,var(--accent-2) 60%,#fff))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;filter:none!important;text-shadow:none!important}
+/* Identical to the rules that style .vaulted-logo-glass-host on the wordmark. */
+.home-page .home-greeting > .vaulted-greeting-glass-host{position:absolute!important;inset:0!important;z-index:3!important;width:100%!important;height:100%!important;overflow:visible!important;pointer-events:none!important}
+.home-page .vaulted-greeting-glass-host > .glass-surface{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:0!important;overflow:visible!important;pointer-events:none!important}
+.home-page .vaulted-greeting-glass-host .glass-surface__canvas{filter:invert(1) saturate(1.2)!important}
+.home-page .vaulted-greeting-glass-host .glass-surface__content{padding:0!important}
+
+/* "New Tab +" button: accent instead of the dark green. */
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-heading.vaulted-sidebar-heading button{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 38%,#12121a),color-mix(in srgb,var(--accent-2) 34%,#12121a))!important;border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important;color:#fff!important;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 24%,transparent)!important;transition:box-shadow .18s,border-color .18s,transform .18s}
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-heading.vaulted-sidebar-heading button:hover{border-color:color-mix(in srgb,var(--accent) 85%,transparent)!important;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 42%,transparent)!important;transform:translateY(-1px)}
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search{margin-top:36px!important}
 
 /* Search bar: accent glow, stronger on focus; submit button uses the accent gradient. */
