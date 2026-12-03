@@ -2792,3 +2792,10 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 .vaulted-topnav>.vaulted-sidebar-collapse{position:absolute!important;left:7px!important;right:7px!important;bottom:0!important;z-index:20!important;width:auto!important;margin:0!important}
 .vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-sidebar-collapse{display:flex!important;left:6px!important;right:6px!important;bottom:0!important;width:auto!important;margin:0!important}
 .vaulted-topnav>div[data-category]{padding-bottom:44px!important}
+
+/* Collapse control belongs to the full-height grid shell, outside the scrollable nav. */
+.glass-shell.vaulted-topnav-shell{position:relative!important}
+.glass-shell.vaulted-topnav-shell>.vaulted-sidebar-collapse{position:absolute!important;left:7px!important;right:auto!important;bottom:0!important;z-index:50!important;display:flex!important;align-items:center!important;justify-content:space-between!important;width:104px!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 10px!important;box-sizing:border-box!important}
+.glass-shell.vaulted-topnav-shell:has(>.vaulted-topnav.vaulted-sidebar-collapsed)>.vaulted-sidebar-collapse{left:6px!important;right:auto!important;bottom:0!important;width:60px!important;justify-content:center!important;padding:0!important}
+.glass-shell.vaulted-topnav-shell:has(>.vaulted-topnav.vaulted-sidebar-collapsed)>.vaulted-sidebar-collapse span{display:none!important}
+.vaulted-topnav{padding-bottom:12px!important}
