@@ -2786,3 +2786,9 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 @media(max-width:700px){.glass-shell.vaulted-topnav-shell:not(:has(>.vaulted-topnav.vaulted-sidebar-collapsed)){grid-template-columns:118px minmax(0,1fr)!important}.glass-shell.vaulted-topnav-shell>.vaulted-topnav:not(.vaulted-sidebar-collapsed){width:118px!important;min-width:118px!important;max-width:118px!important;flex:0 0 118px!important}}
 /* Keep the greeting visually attached to the Vaulted wordmark as one centered lockup. */
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title+.home-greeting.home-greeting{margin-top:8px!important}
+
+/* Pin collapse to the sidebar's actual lower edge instead of relying on flex spacing. */
+.vaulted-topnav{position:relative!important;padding-bottom:0!important}
+.vaulted-topnav>.vaulted-sidebar-collapse{position:absolute!important;left:7px!important;right:7px!important;bottom:0!important;z-index:20!important;width:auto!important;margin:0!important}
+.vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-sidebar-collapse{display:flex!important;left:6px!important;right:6px!important;bottom:0!important;width:auto!important;margin:0!important}
+.vaulted-topnav>div[data-category]{padding-bottom:44px!important}
