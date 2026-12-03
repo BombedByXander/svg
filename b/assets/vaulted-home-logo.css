@@ -2695,3 +2695,22 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 
 /* Footer credit: a little more room from the bottom edge. */
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-credit.home-credit{bottom:18px!important}
+
+/* Top bar order, left to right: Back, Forward, Reload, Home, Split view ... (URL bar, centered) ...
+   Bookmark, Open in new window, Fullscreen. The button groups are flattened with
+   display:contents so each button can be ordered on its own; the markup is unchanged.
+   Desktop widths only, because the URL bar is in the flow on phones. */
+@media(min-width:641px){
+  .vaulted-browser-toolbar.vaulted-browser-toolbar{gap:3px!important}
+  .vaulted-browser-toolbar .vaulted-toolbar-history,
+  .vaulted-browser-toolbar .vaulted-toolbar-right,
+  .vaulted-browser-toolbar .vaulted-toolbar-right>div{display:contents!important}
+  .vaulted-browser-toolbar [aria-label="Back"]{order:10!important}
+  .vaulted-browser-toolbar [aria-label="Forward"]{order:11!important}
+  .vaulted-browser-toolbar [aria-label="Reload"]{order:12!important}
+  .vaulted-browser-toolbar .vaulted-toolbar-home{order:13!important;background:#151b16!important}
+  .vaulted-browser-toolbar [aria-label="Split view"]{order:14!important}
+  .vaulted-browser-toolbar [aria-label="Bookmark this page"]{order:20!important;margin-left:auto!important}
+  .vaulted-browser-toolbar [aria-label="Open in a new window"]{order:21!important}
+  .vaulted-browser-toolbar [aria-label="Fullscreen"]{order:22!important}
+}
