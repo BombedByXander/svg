@@ -18,9 +18,9 @@
     { id: "startpage", name: "Startpage", note: "Google results, more privacy" },
     { id: "ecosia", name: "Ecosia", note: "Search and support reforestation" },
   ];
-  const COLORS = ["#c9b4ff", "#a9c8ff", "#f0a9ca", "#e8a77c", "#8fcbb8", "#e9d38a"];
+  const WALLPAPER_ACCENTS = {"sunset-alps.jpg":"#e49aaf","green-leaves.jpg":"#72bd83","mavericks.jpg":"#d7b87a","lofoten.jpg":"#83b6dc"};
   let shadow = null;
-  let state = { step: 0, accent: COLORS[0], background: WALLPAPERS[0], backgroundTouched: false, engine: "brave" };
+  let state = { step: 0, accent: WALLPAPER_ACCENTS[WALLPAPERS[0].file], background: WALLPAPERS[0], backgroundTouched: false, engine: "brave" };
   let overlay = null;
   let accentStyleInstalled = false;
 
@@ -87,7 +87,7 @@
       toolbar.style.setProperty("top", "0", "important");
       toolbar.style.setProperty("transform", "none", "important");
       toolbar.style.setProperty("border-radius", "0", "important");
-      toolbar.style.setProperty("background", "color-mix(in srgb, var(--accent) 12%, var(--bg-1-base) 18%)", "important");
+      toolbar.style.setProperty("background", "color-mix(in srgb, var(--bg-1-base) 28%, transparent)", "important");
       toolbar.style.setProperty("background-image", "none", "important");
       toolbar.style.setProperty("backdrop-filter", "blur(20px) saturate(1.18)", "important");
       toolbar.style.setProperty("-webkit-backdrop-filter", "blur(20px) saturate(1.18)", "important");
@@ -105,7 +105,7 @@
     sidebar.style.setProperty("border-right", "0", "important");
     sidebar.style.setProperty("border-radius", "0", "important");
     sidebar.style.setProperty("box-shadow", "none", "important");
-    sidebar.style.setProperty("background", "color-mix(in srgb, var(--accent) 22%, var(--bg-1-base) 6%)", "important");
+    sidebar.style.setProperty("background", "color-mix(in srgb, var(--bg-1-base) 28%, transparent)", "important");
     sidebar.style.setProperty("backdrop-filter", "blur(22px) saturate(1.15)", "important");
     sidebar.style.setProperty("-webkit-backdrop-filter", "blur(22px) saturate(1.15)", "important");
     const pageInset = shadow.querySelector(".vaulted-page-inset");
@@ -143,9 +143,9 @@
         .vaulted-topnav { border:0!important; border-right:0!important; outline:0!important; box-shadow:none!important; }
         :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav>.vaulted-reactbits-glass-host { display:none!important; }
         :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav,
-        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav { background:color-mix(in srgb,var(--accent) 22%,var(--bg-1-base) 6%)!important; background-image:none!important; -webkit-backdrop-filter:blur(22px) saturate(1.15)!important; backdrop-filter:blur(22px) saturate(1.15)!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav { background:color-mix(in srgb,var(--bg-1-base) 28%,transparent)!important; background-image:none!important; -webkit-backdrop-filter:blur(22px) saturate(1.15)!important; backdrop-filter:blur(22px) saturate(1.15)!important; }
         :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar,
-        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar { background:color-mix(in srgb,var(--accent) 12%,var(--bg-1-base) 18%)!important; background-image:none!important; -webkit-backdrop-filter:blur(20px) saturate(1.18)!important; backdrop-filter:blur(20px) saturate(1.18)!important; box-shadow:none!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar { background:color-mix(in srgb,var(--bg-1-base) 28%,transparent)!important; background-image:none!important; -webkit-backdrop-filter:blur(20px) saturate(1.18)!important; backdrop-filter:blur(20px) saturate(1.18)!important; box-shadow:none!important; }
         @media(min-width:601px){.vaulted-browser-toolbar .vaulted-urlbar.vaulted-urlbar{left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(420px,38vw)!important;min-width:0!important;max-width:calc(100% - 220px)!important;border-radius:16px!important}}
         @media(max-width:600px){.vaulted-browser-toolbar .vaulted-urlbar.vaulted-urlbar{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;min-width:0!important;max-width:none!important;flex:1 1 auto!important;border-radius:16px!important}}
         .vaulted-topnav-shell>.vaulted-home-scene { background:transparent!important; }
@@ -204,13 +204,11 @@
   function render() {
     const steps = ["look", "background", "engine"];
     const stepMarkup = state.step === 0
-      ? `<p class="vfr-label">theme color</p><div class="vfr-colors">${COLORS.map((color, i) => `<button class="vfr-color ${state.accent.toLowerCase() === color ? "sel" : ""}" type="button" data-color="${color}" style="--swatch:${color}" aria-label="${["Lilac", "Blue", "Rose", "Amber", "Sage", "Sand"][i]} theme"><span class="vfr-preview"></span><i class="vfr-dot"></i><span class="vfr-color-name">${["Lilac", "Blue", "Rose", "Amber", "Sage", "Sand"][i]}</span></button>`).join("")}</div><label class="vfr-custom">Choose any color<input type="color" value="${state.accent}" aria-label="Choose any theme color"></label>`
-      : state.step === 1
-        ? `<p class="vfr-label">wallpaper</p><div class="vfr-wallpapers">${WALLPAPERS.map((wallpaper) => `<button class="vfr-wall ${state.background.file === wallpaper.file ? "sel" : ""}" type="button" data-wall="${wallpaper.file}" aria-label="Choose ${wallpaper.name} wallpaper"><img src="${ASSET_ROOT}wallpapers/thumbs/${wallpaper.thumb}" alt=""><span>${wallpaper.name}</span></button>`).join("")}</div>`
-        : `<p class="vfr-label">search engine</p><div class="vfr-engines">${ENGINES.map((engine) => `<button class="vfr-engine ${state.engine === engine.id ? "sel" : ""}" type="button" data-engine="${engine.id}" aria-pressed="${state.engine === engine.id}"><i class="vfr-radio"></i><span><b>${engine.name}</b><small>${engine.note}</small></span></button>`).join("")}</div>`;
-    const titles = ["Pick your look", "Pick a background", "Pick a search engine"];
-    const descriptions = ["Choose an accent color for your search bar, buttons, and browser controls.", "Set the scene with one of these wallpapers. You can change it any time in Settings.", "Choose the search engine Vaulted uses when you search from the home bar."];
-    overlay.innerHTML = `<section class="vfr-panel" role="dialog" aria-modal="true" aria-labelledby="vfr-title"><header class="vfr-head"><div class="vfr-progress">${steps.map((_, i) => `<span class="${i <= state.step ? "on" : ""}"></span>`).join("")}</div><div class="vfr-steps">${steps.map((name, i) => `<span class="${i === state.step ? "on" : ""}">${name}</span>`).join("")}</div></header><main class="vfr-content"><p class="vfr-eyebrow">WELCOME TO VAULTED</p><h1 class="vfr-title" id="vfr-title">${titles[state.step]}</h1><p class="vfr-subtitle">${descriptions[state.step]}</p>${stepMarkup}</main><footer class="vfr-foot"><span class="vfr-footnote">Your choices can be changed later in Settings.</span><div class="vfr-actions">${state.step ? `<button class="vfr-btn vfr-back" type="button" data-back>Back</button>` : ""}<button class="vfr-btn vfr-next" type="button" data-next>${state.step === 2 ? "Finish" : "Next"}</button></div></footer></section>`;
+      ? `<p class="vfr-label">wallpaper</p><div class="vfr-wallpapers">${WALLPAPERS.map((wallpaper) => `<button class="vfr-wall ${state.background.file === wallpaper.file ? "sel" : ""}" type="button" data-wall="${wallpaper.file}" aria-label="Choose ${wallpaper.name} wallpaper"><img src="${ASSET_ROOT}wallpapers/thumbs/${wallpaper.thumb}" alt=""><span>${wallpaper.name}</span></button>`).join("")}</div>`
+      : `<p class="vfr-label">search engine</p><div class="vfr-engines">${ENGINES.map((engine) => `<button class="vfr-engine ${state.engine === engine.id ? "sel" : ""}" type="button" data-engine="${engine.id}" aria-pressed="${state.engine === engine.id}"><i class="vfr-radio"></i><span><b>${engine.name}</b><small>${engine.note}</small></span></button>`).join("")}</div>`;
+    const titles = ["Pick a background", "Pick a search engine"];
+    const descriptions = ["Choose a wallpaper. Its colors will tint buttons and highlights.", "Choose the search engine Vaulted uses when you search from the home bar."];
+    overlay.innerHTML = `<section class="vfr-panel" role="dialog" aria-modal="true" aria-labelledby="vfr-title"><header class="vfr-head"><div class="vfr-progress">${steps.map((_, i) => `<span class="${i <= state.step ? "on" : ""}"></span>`).join("")}</div><div class="vfr-steps">${steps.map((name, i) => `<span class="${i === state.step ? "on" : ""}">${name}</span>`).join("")}</div></header><main class="vfr-content"><p class="vfr-eyebrow">WELCOME TO VAULTED</p><h1 class="vfr-title" id="vfr-title">${titles[state.step]}</h1><p class="vfr-subtitle">${descriptions[state.step]}</p>${stepMarkup}</main><footer class="vfr-foot"><span class="vfr-footnote">Your choices can be changed later in Settings.</span><div class="vfr-actions">${state.step ? `<button class="vfr-btn vfr-back" type="button" data-back>Back</button>` : ""}<button class="vfr-btn vfr-next" type="button" data-next>${state.step === 1 ? "Finish" : "Next"}</button></div></footer></section>`;
     overlay.querySelectorAll("[data-color]").forEach((button) => button.addEventListener("click", () => {
       state.accent = button.dataset.color; savePreferences(); render();
     }));
@@ -220,15 +218,15 @@
       savePreferences();
     });
     overlay.querySelectorAll("[data-wall]").forEach((button) => button.addEventListener("click", () => {
-      state.background = WALLPAPERS.find((item) => item.file === button.dataset.wall) || WALLPAPERS[0]; state.backgroundTouched = true; savePreferences(); render();
+      state.background = WALLPAPERS.find((item) => item.file === button.dataset.wall) || WALLPAPERS[0]; state.accent = WALLPAPER_ACCENTS[state.background.file]; state.backgroundTouched = true; savePreferences(); render();
     }));
     overlay.querySelectorAll("[data-engine]").forEach((button) => button.addEventListener("click", () => {
       state.engine = button.dataset.engine; savePreferences(); render();
     }));
     overlay.querySelector("[data-back]")?.addEventListener("click", () => { state.step -= 1; render(); });
     overlay.querySelector("[data-next]")?.addEventListener("click", () => {
-      if (state.step === 1) state.backgroundTouched = true;
-      if (state.step < 2) { state.step += 1; render(); return; }
+      if (state.step === 0) state.backgroundTouched = true;
+      if (state.step < 1) { state.step += 1; render(); return; }
       savePreferences();
       try { localStorage.setItem(COMPLETE_KEY, "1"); } catch {}
       location.reload();

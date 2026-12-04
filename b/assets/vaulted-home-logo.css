@@ -2911,3 +2911,7 @@
 .home-page .vaulted-greeting-glass-host .glass-surface__canvas{filter:grayscale(1) brightness(1.42) contrast(.72) opacity(.96)!important}
 :host(.vaulted-home-active) .home-page .home-title-text{background-image:linear-gradient(180deg,#fff 0%,#fff 72%,#f4f6fa 100%)!important;-webkit-text-fill-color:transparent!important;text-shadow:0 1px 10px #0007!important}
 :host(.vaulted-home-active) .home-page .home-greeting{background-image:linear-gradient(#fff,#fff)!important;-webkit-text-fill-color:transparent!important;text-shadow:0 1px 8px #0008!important}
+
+/* Keep the greeting crisp and white; the glass wordmark remains the only refractive text. */
+.home-page .home-greeting>.vaulted-greeting-glass-host{display:none!important}
+:host(.vaulted-home-active) .home-page .home-greeting{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:0 2px 10px #000b!important;-webkit-text-stroke:0!important}
