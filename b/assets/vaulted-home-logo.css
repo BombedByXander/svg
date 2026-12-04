@@ -2839,3 +2839,4 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-topnav{background:#101015!important;background-image:none!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar{border:0!important;box-shadow:none!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-topnav{border-top:0!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-topnav{border-radius:0 0 14px 14px!important;overflow:hidden!important}
