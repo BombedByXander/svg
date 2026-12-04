@@ -43,11 +43,9 @@
     if (!shadow) return;
     const sidebar = shadow.querySelector(".vaulted-topnav");
     if (!sidebar) return;
-    if (overlay) {
-      shadow.host.style.setProperty("--accent", state.accent, "important");
-      shadow.host.style.setProperty("--accent-2", state.accent, "important");
-      shadow.host.style.setProperty("--accent-glow", `color-mix(in srgb, ${state.accent} 32%, transparent)`, "important");
-    }
+    shadow.host.style.setProperty("--accent", state.accent, "important");
+    shadow.host.style.setProperty("--accent-2", state.accent, "important");
+    shadow.host.style.setProperty("--accent-glow", `color-mix(in srgb, ${state.accent} 32%, transparent)`, "important");
     const glassHost = sidebar.querySelector(":scope > .vaulted-reactbits-glass-host");
     if (glassHost) { window.VaultedReactBitsSurfaces?.unmount?.(glassHost); glassHost.remove(); }
     shadow.host.style.setProperty("position", "fixed", "important");
@@ -130,6 +128,8 @@
         :host *::-webkit-scrollbar-thumb:hover { background:var(--accent)!important; }
         .vaulted-sidebar-tab.is-active,.vaulted-sidebar-tab.is-active>button:first-child { border-color:var(--accent)!important; background:color-mix(in srgb,var(--accent) 24%,var(--bg-2-base))!important; box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent)!important; }
         .vaulted-sidebar-heading button { border-color:color-mix(in srgb,var(--accent) 48%,transparent)!important; background:var(--accent)!important; color:#111!important; }
+        .vaulted-nav-item>button[aria-current="page"] { border-color:color-mix(in srgb,var(--accent) 42%,transparent)!important; background:color-mix(in srgb,var(--accent) 14%,transparent)!important; color:var(--bright-text)!important; box-shadow:inset 3px 0 var(--accent)!important; }
+        .vaulted-nav-item>button:hover { border-color:color-mix(in srgb,var(--accent) 28%,transparent)!important; color:var(--bright-text)!important; }
         .vaulted-topnav { border:0!important; border-right:0!important; outline:0!important; box-shadow:none!important; }
         :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav>.vaulted-reactbits-glass-host { display:none!important; }
         :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav,
@@ -227,8 +227,10 @@
 
   function start() {
     const current = readSettings();
-    state.accent = current.theme === "custom" && /^#[\da-f]{6}$/i.test(current.customTheme?.accent || "")
-      ? current.customTheme.accent : COLORS[0];
+    const savedAccent = current.customTheme?.accent || "";
+    const computedAccent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+    state.accent = /^#[\da-f]{6}$/i.test(savedAccent) ? savedAccent
+      : /^#[\da-f]{6}$/i.test(computedAccent) ? computedAccent : COLORS[0];
     state.engine = ENGINES.some((item) => item.id === current.searchEngine) ? current.searchEngine : "brave";
     const savedBackground = current.background?.value || "";
     state.background = WALLPAPERS.find((item) => savedBackground.endsWith(item.file)) || WALLPAPERS[0];
@@ -247,7 +249,12 @@
       const timer = setInterval(() => { if (checkRoot()) clearInterval(timer); }, 100);
       setTimeout(() => { clearInterval(timer); observer.disconnect(); }, 15000);
     }
-    window.addEventListener("cherri:settings", () => requestAnimationFrame(tintSidebar));
+    window.addEventListener("cherri:settings", () => {
+      const settings = readSettings();
+      const savedAccent = settings.customTheme?.accent || "";
+      if (/^#[\da-f]{6}$/i.test(savedAccent)) state.accent = savedAccent;
+      requestAnimationFrame(tintSidebar);
+    });
     try { if (localStorage.getItem(COMPLETE_KEY)) return; } catch {}
     overlay = document.createElement("div");
     overlay.className = "vfr-overlay";
