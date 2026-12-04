@@ -88,7 +88,7 @@
     sidebar.style.setProperty("border-right", "0", "important");
     sidebar.style.setProperty("border-radius", "0", "important");
     sidebar.style.setProperty("box-shadow", "none", "important");
-    sidebar.style.setProperty("background", "color-mix(in srgb, var(--accent) 28%, transparent)", "important");
+    sidebar.style.setProperty("background", "color-mix(in srgb, var(--accent) 18%, rgba(8,9,12,.62))", "important");
     sidebar.style.setProperty("backdrop-filter", "blur(18px) saturate(1.3)", "important");
     sidebar.style.setProperty("-webkit-backdrop-filter", "blur(18px) saturate(1.3)", "important");
     const pageInset = shadow.querySelector(".vaulted-page-inset");
@@ -114,9 +114,11 @@
         .vaulted-sidebar-heading button { border-color:color-mix(in srgb,var(--accent) 48%,transparent)!important; background:var(--accent)!important; color:#111!important; }
         .vaulted-topnav { border:0!important; border-right:0!important; outline:0!important; box-shadow:none!important; }
         :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav,
-        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav { background:color-mix(in srgb,var(--accent) 28%,transparent)!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav { background:color-mix(in srgb,var(--accent) 18%,rgba(8,9,12,.62))!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; }
         :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar,
-        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar { background:color-mix(in srgb,var(--accent) 18%,rgba(8,9,12,.62))!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar { background:color-mix(in srgb,var(--accent) 18%,rgba(8,9,12,.62))!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; box-shadow:none!important; }
+        @media(min-width:601px){.vaulted-browser-toolbar .vaulted-urlbar.vaulted-urlbar{left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(420px,38vw)!important;min-width:0!important;max-width:calc(100% - 220px)!important;border-radius:16px!important}}
+        @media(max-width:600px){.vaulted-browser-toolbar .vaulted-urlbar.vaulted-urlbar{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;min-width:0!important;max-width:none!important;flex:1 1 auto!important;border-radius:16px!important}}
         .vaulted-topnav-shell>.vaulted-home-scene { background:transparent!important; }
         .vaulted-home-scene>vaulted-aurora { display:none!important; }
         .vaulted-page-inset>.relative.flex.min-h-0.flex-1 { background:none!important; }
