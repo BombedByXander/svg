@@ -2829,3 +2829,7 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1{margin:6px 6px 6px 0!important;border:1px solid color-mix(in srgb,var(--bright-text) 13%,transparent)!important;border-radius:14px!important;overflow:hidden!important;box-sizing:border-box!important;background:color-mix(in srgb,var(--bg-base) 35%,transparent)!important;box-shadow:0 8px 28px rgb(0 0 0/.18)!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1>iframe{width:100%!important;height:100%!important;border:0!important;border-radius:13px!important;overflow:hidden!important}
 @media(max-width:680px){:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1{margin:4px 4px 4px 0!important;border-radius:14px!important}:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1>iframe{border-radius:13px!important}}
+
+/* Keep the screen corner radius without drawing a second frame around the page. */
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1{border:0!important;box-shadow:none!important;background:transparent!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1>iframe{border:0!important;box-shadow:none!important}
