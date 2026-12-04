@@ -2913,7 +2913,7 @@ return el("main",{className:"h-full overflow-y-auto bg-(--bg) text-(--bright-tex
 @media(max-width:680px){:host(.vaulted-home-active) .glass-shell.vaulted-topnav-shell{grid-template-columns:72px minmax(0,1fr)!important;grid-template-rows:50px minmax(0,1fr)!important}:host(.vaulted-home-active) .vaulted-topnav-shell>.vaulted-browser-toolbar{height:50px!important;min-height:50px!important;max-height:50px!important}:host(.vaulted-home-active) .vaulted-topnav-shell>.vaulted-topnav{grid-area:2/1/3/2!important;flex-basis:72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;padding:10px 6px!important}:host(.vaulted-home-active) .vaulted-topnav-shell>.relative.flex.min-h-0.flex-1{grid-area:2/2/3/3!important}:host(.vaulted-home-active) .home-page .home-hero{padding:0 8px!important}:host(.vaulted-home-active) .vaulted-topnav::before{content:"V"!important;justify-content:center!important;padding:0!important;background:none!important;letter-spacing:0!important}}
 `;F.textContent+=String.raw`
 :host(.vaulted-home-active) .glass-shell.vaulted-topnav-shell{border-radius:14px!important}
-:host(.vaulted-home-active) .vaulted-topnav::before{content:none!important;display:none!important}
+:host(.vaulted-home-active) .vaulted-topnav-shell>.vaulted-topnav::before{content:none!important;display:none!important}
 :host(.vaulted-home-active) .vaulted-topnav>.vaulted-reactbits-glass-host{display:none!important}
 :host(.vaulted-home-active) .vaulted-urlbar{border-radius:14px!important;background:rgba(16,18,23,.72)!important}
 :host(.vaulted-home-active) .vaulted-page-surface,:host(.vaulted-home-active) .vaulted-page-frame>div{border-radius:14px!important}
