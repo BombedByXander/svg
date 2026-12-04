@@ -87,10 +87,10 @@
       toolbar.style.setProperty("top", "0", "important");
       toolbar.style.setProperty("transform", "none", "important");
       toolbar.style.setProperty("border-radius", "0", "important");
-      toolbar.style.setProperty("background", "color-mix(in srgb, var(--accent) 18%, rgba(8,9,12,.62))", "important");
+      toolbar.style.setProperty("background", "color-mix(in srgb, var(--accent) 12%, var(--bg-1-base) 18%)", "important");
       toolbar.style.setProperty("background-image", "none", "important");
-      toolbar.style.setProperty("backdrop-filter", "blur(18px) saturate(1.3)", "important");
-      toolbar.style.setProperty("-webkit-backdrop-filter", "blur(18px) saturate(1.3)", "important");
+      toolbar.style.setProperty("backdrop-filter", "blur(20px) saturate(1.18)", "important");
+      toolbar.style.setProperty("-webkit-backdrop-filter", "blur(20px) saturate(1.18)", "important");
       toolbar.style.setProperty("box-shadow", "none", "important");
     }
     sidebar.style.setProperty("grid-area", "2 / 1 / 3 / 2", "important");
@@ -105,10 +105,18 @@
     sidebar.style.setProperty("border-right", "0", "important");
     sidebar.style.setProperty("border-radius", "0", "important");
     sidebar.style.setProperty("box-shadow", "none", "important");
-    sidebar.style.setProperty("background", "color-mix(in srgb, var(--accent) 28%, transparent)", "important");
-    sidebar.style.setProperty("backdrop-filter", "blur(18px) saturate(1.3)", "important");
-    sidebar.style.setProperty("-webkit-backdrop-filter", "blur(18px) saturate(1.3)", "important");
+    sidebar.style.setProperty("background", "color-mix(in srgb, var(--accent) 22%, var(--bg-1-base) 6%)", "important");
+    sidebar.style.setProperty("backdrop-filter", "blur(22px) saturate(1.15)", "important");
+    sidebar.style.setProperty("-webkit-backdrop-filter", "blur(22px) saturate(1.15)", "important");
     const pageInset = shadow.querySelector(".vaulted-page-inset");
+    const urlbar = shadow.querySelector(".vaulted-urlbar");
+    if (urlbar) {
+      urlbar.style.setProperty("background", "color-mix(in srgb, var(--accent) 10%, var(--bg-2-base) 18%)", "important");
+      urlbar.style.setProperty("background-image", "none", "important");
+      urlbar.style.setProperty("backdrop-filter", "blur(20px) saturate(1.18)", "important");
+      urlbar.style.setProperty("-webkit-backdrop-filter", "blur(20px) saturate(1.18)", "important");
+      urlbar.style.setProperty("color", "var(--bright-text)", "important");
+    }
     if (pageInset) {
       pageInset.style.setProperty("grid-area", "2 / 2 / 3 / 3", "important");
       pageInset.style.setProperty("margin", "0", "important");
@@ -135,9 +143,9 @@
         .vaulted-topnav { border:0!important; border-right:0!important; outline:0!important; box-shadow:none!important; }
         :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav>.vaulted-reactbits-glass-host { display:none!important; }
         :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav,
-        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav { background:color-mix(in srgb,var(--accent) 28%,transparent)!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav { background:color-mix(in srgb,var(--accent) 22%,var(--bg-1-base) 6%)!important; background-image:none!important; -webkit-backdrop-filter:blur(22px) saturate(1.15)!important; backdrop-filter:blur(22px) saturate(1.15)!important; }
         :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar,
-        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar { background:color-mix(in srgb,var(--accent) 18%,rgba(8,9,12,.62))!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; box-shadow:none!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar { background:color-mix(in srgb,var(--accent) 12%,var(--bg-1-base) 18%)!important; background-image:none!important; -webkit-backdrop-filter:blur(20px) saturate(1.18)!important; backdrop-filter:blur(20px) saturate(1.18)!important; box-shadow:none!important; }
         @media(min-width:601px){.vaulted-browser-toolbar .vaulted-urlbar.vaulted-urlbar{left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(420px,38vw)!important;min-width:0!important;max-width:calc(100% - 220px)!important;border-radius:16px!important}}
         @media(max-width:600px){.vaulted-browser-toolbar .vaulted-urlbar.vaulted-urlbar{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;min-width:0!important;max-width:none!important;flex:1 1 auto!important;border-radius:16px!important}}
         .vaulted-topnav-shell>.vaulted-home-scene { background:transparent!important; }
