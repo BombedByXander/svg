@@ -2635,9 +2635,6 @@
    app injects its own !important styles after this file.
    Remove everything from this comment down to undo. */
 
-/* One accent: purple + blue from the invader sprites. */
-html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#a45cf2aa}
-:host(.vaulted-home-active.vaulted-home-active.vaulted-home-active){--accent:#a45cf2!important;--accent-2:#a45cf2!important;--accent-glow:#a45cf2aa!important;--border:#a45cf22e!important;--border-2:#a45cf222!important}
 
 /* Sidebar labels were clipped: 12px text in a 12px line box with overflow:hidden
    cut the bottom of letters like g, y and p. Give the line room and pull the
@@ -2834,11 +2831,6 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1{border:0!important;box-shadow:none!important;background:transparent!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1>iframe{border:0!important;box-shadow:none!important}
 
-/* Join the browser toolbar and sidebar into one continuous chrome surface. */
-:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar,
-:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-topnav{background:#101015!important;background-image:none!important}
-:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar{border:0!important;box-shadow:none!important}
-:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-topnav{border-top:0!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-topnav{border-radius:0!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1{border-radius:14px!important;overflow:hidden!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1>iframe{border-radius:13px!important}
