@@ -2882,3 +2882,35 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-suggest.home-suggest>li{display:block!important;margin:0!important;padding:10px 16px!important;border-radius:16px!important;color:#c9c9d1!important;font-size:15px!important;font-weight:700!important;line-height:1.3!important;cursor:pointer!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-suggest.home-suggest>li.is-active,
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-suggest.home-suggest>li:hover{background:#ffffff14!important;color:#fff!important}
+
+/* ==== full-width top bar, framed 14px screen, tidy collapse button (20261203g) ==== */
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell{grid-template-rows:60px minmax(0,1fr)!important;background:#101015!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar{grid-area:1/1/2/3!important;width:100%!important;height:60px!important;min-height:60px!important;max-height:60px!important;align-self:stretch!important;padding:0 10px!important;background:#08090c!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav,
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-sidebar-collapsed{grid-area:2/1/3/2!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-page-inset{grid-area:2/2/3/3!important}
+/* same button order at every width: back, forward, reload, home, split ... bookmark, new window, fullscreen */
+.vaulted-browser-toolbar.vaulted-browser-toolbar{gap:3px!important}
+.vaulted-browser-toolbar.vaulted-browser-toolbar .vaulted-toolbar-history,
+.vaulted-browser-toolbar.vaulted-browser-toolbar .vaulted-toolbar-right,
+.vaulted-browser-toolbar.vaulted-browser-toolbar .vaulted-toolbar-right>div{display:contents!important}
+.vaulted-browser-toolbar.vaulted-browser-toolbar [aria-label="Back"]{order:10!important}
+.vaulted-browser-toolbar.vaulted-browser-toolbar [aria-label="Forward"]{order:11!important}
+.vaulted-browser-toolbar.vaulted-browser-toolbar [aria-label="Reload"]{order:12!important}
+.vaulted-browser-toolbar.vaulted-browser-toolbar .vaulted-toolbar-home{order:13!important}
+.vaulted-browser-toolbar.vaulted-browser-toolbar [aria-label="Split view"]{order:14!important}
+.vaulted-browser-toolbar.vaulted-browser-toolbar [aria-label="Bookmark this page"]{order:20!important;margin-left:auto!important}
+.vaulted-browser-toolbar.vaulted-browser-toolbar [aria-label="Open in a new window"]{order:21!important}
+.vaulted-browser-toolbar.vaulted-browser-toolbar [aria-label="Fullscreen"]{order:22!important}
+/* collapse button: a clean full-width row pinned inside the sidebar */
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell .vaulted-sidebar-collapse.vaulted-sidebar-collapse{left:12px!important;right:auto!important;bottom:12px!important;width:200px!important;height:38px!important;padding:0 12px!important;justify-content:space-between!important;border:1px solid color-mix(in srgb,var(--bright-text) 9%,transparent)!important;border-radius:12px!important;background:#111116!important;color:var(--bright-text)!important;box-shadow:none!important;z-index:30!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell:has(>.vaulted-sidebar-collapsed) .vaulted-sidebar-collapse.vaulted-sidebar-collapse{width:48px!important;left:12px!important;padding:0!important;justify-content:center!important}
+/* frame around the 14px screen corner: top bar and sidebar share one solid color */
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav>.vaulted-reactbits-glass-host{display:block!important;background:#08090c!important;background-image:none!important;opacity:1!important;z-index:0!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav>.vaulted-reactbits-glass-host *{display:none!important}
+/* rounded 14px top-left corner of the screen, cut out in the frame color */
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-page-inset>.relative.flex.min-h-0.flex-1{background:radial-gradient(circle at 14px 14px,transparent 13.5px,#08090c 14.5px) top left/14px 14px no-repeat!important}
+/* the top bar band reaches the top edge of the screen */
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar{box-shadow:0 18px 0 0 #08090c!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell::after{content:""!important;position:absolute!important;display:block!important;left:224px!important;top:67px!important;width:14px!important;height:14px!important;z-index:60!important;pointer-events:none!important;background:radial-gradient(circle at 14px 14px,transparent 13.5px,#08090c 14.5px)!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell:has(>.vaulted-sidebar-collapsed)::after{left:71px!important}
