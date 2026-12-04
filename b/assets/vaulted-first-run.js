@@ -74,6 +74,10 @@
       toolbar.style.setProperty("top", "0", "important");
       toolbar.style.setProperty("transform", "none", "important");
       toolbar.style.setProperty("border-radius", "0", "important");
+      toolbar.style.setProperty("background", "color-mix(in srgb, var(--accent) 18%, rgba(8,9,12,.62))", "important");
+      toolbar.style.setProperty("background-image", "none", "important");
+      toolbar.style.setProperty("backdrop-filter", "blur(18px) saturate(1.3)", "important");
+      toolbar.style.setProperty("-webkit-backdrop-filter", "blur(18px) saturate(1.3)", "important");
       toolbar.style.setProperty("box-shadow", "none", "important");
     }
     sidebar.style.setProperty("grid-area", "2 / 1 / 3 / 2", "important");
@@ -85,8 +89,8 @@
     sidebar.style.setProperty("border-radius", "0", "important");
     sidebar.style.setProperty("box-shadow", "none", "important");
     sidebar.style.setProperty("background", "color-mix(in srgb, var(--accent) 28%, transparent)", "important");
-    sidebar.style.setProperty("backdrop-filter", "blur(18px)", "important");
-    sidebar.style.setProperty("-webkit-backdrop-filter", "blur(18px)", "important");
+    sidebar.style.setProperty("backdrop-filter", "blur(18px) saturate(1.3)", "important");
+    sidebar.style.setProperty("-webkit-backdrop-filter", "blur(18px) saturate(1.3)", "important");
     const pageInset = shadow.querySelector(".vaulted-page-inset");
     if (pageInset) {
       pageInset.style.setProperty("grid-area", "2 / 2 / 3 / 3", "important");
