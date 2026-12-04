@@ -1424,8 +1424,8 @@
   color: #efedf3 !important;
 }
 .vaulted-browser-toolbar > .vaulted-urlbar:focus-within {
-  border-color: #ad99ff88 !important;
-  box-shadow: 0 0 0 3px #ad99ff18, inset 0 1px 2px #0008 !important;
+  border-color: color-mix(in srgb,var(--accent) 70%,transparent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent), inset 0 1px 2px #0008 !important;
 }
 .glass-shell.vaulted-topnav-shell > .vaulted-topnav {
   box-sizing: border-box !important;
