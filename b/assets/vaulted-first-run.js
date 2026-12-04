@@ -43,9 +43,11 @@
     if (!shadow) return;
     const sidebar = shadow.querySelector(".vaulted-topnav");
     if (!sidebar) return;
-    shadow.host.style.setProperty("--accent", state.accent, "important");
-    shadow.host.style.setProperty("--accent-2", state.accent, "important");
-    shadow.host.style.setProperty("--accent-glow", `color-mix(in srgb, ${state.accent} 32%, transparent)`, "important");
+    if (overlay) {
+      shadow.host.style.setProperty("--accent", state.accent, "important");
+      shadow.host.style.setProperty("--accent-2", state.accent, "important");
+      shadow.host.style.setProperty("--accent-glow", `color-mix(in srgb, ${state.accent} 32%, transparent)`, "important");
+    }
     const glassHost = sidebar.querySelector(":scope > .vaulted-reactbits-glass-host");
     if (glassHost) { window.VaultedReactBitsSurfaces?.unmount?.(glassHost); glassHost.remove(); }
     shadow.host.style.setProperty("position", "fixed", "important");
@@ -249,12 +251,7 @@
       const timer = setInterval(() => { if (checkRoot()) clearInterval(timer); }, 100);
       setTimeout(() => { clearInterval(timer); observer.disconnect(); }, 15000);
     }
-    window.addEventListener("cherri:settings", () => {
-      const settings = readSettings();
-      const savedAccent = settings.customTheme?.accent || "";
-      if (/^#[\da-f]{6}$/i.test(savedAccent)) state.accent = savedAccent;
-      requestAnimationFrame(tintSidebar);
-    });
+    window.addEventListener("cherri:settings", () => requestAnimationFrame(tintSidebar));
     try { if (localStorage.getItem(COMPLETE_KEY)) return; } catch {}
     overlay = document.createElement("div");
     overlay.className = "vfr-overlay";
