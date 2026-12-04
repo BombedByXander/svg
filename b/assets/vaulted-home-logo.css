@@ -2863,6 +2863,8 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 :host(.vaulted-home-active.vaulted-home-active) .vaulted-page-inset>.relative.flex.min-h-0.flex-1>.vaulted-page-surface{border-radius:14px!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-page-inset>.relative.flex.min-h-0.flex-1{overflow:hidden!important;border-radius:14px!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-page-inset>.relative.flex.min-h-0.flex-1>.vaulted-page-surface{border-radius:14px!important;overflow:hidden!important;clip-path:inset(0 round 14px)!important}
+:host(.vaulted-home-active.vaulted-home-active) .home-page .home-search,
+:host(.vaulted-home-active.vaulted-home-active) #f.searchbar{border-radius:28px!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell:has(>.vaulted-topnav.vaulted-sidebar-collapsed){grid-template-columns:72px minmax(0,1fr)!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-sidebar-collapsed{grid-area:1/1/3/2!important;width:72px!important;min-width:72px!important;max-width:72px!important;padding:14px 6px 0!important}
 :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-side-shortcuts{display:none!important}
