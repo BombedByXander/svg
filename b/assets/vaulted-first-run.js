@@ -50,12 +50,15 @@
     }
     const glassHost = sidebar.querySelector(":scope > .vaulted-reactbits-glass-host");
     if (glassHost) { window.VaultedReactBitsSurfaces?.unmount?.(glassHost); glassHost.remove(); }
+    const collapsed = sidebar.classList.contains("vaulted-sidebar-collapsed");
+    const sidebarWidth = collapsed ? "72px" : "240px";
     const shell = shadow.querySelector(".glass-shell.vaulted-topnav-shell");
     if (shell) {
       shell.style.setProperty("position", "fixed", "important");
       shell.style.setProperty("inset", "0", "important");
       shell.style.setProperty("display", "grid", "important");
       shell.style.setProperty("grid-template-rows", "55px minmax(0,1fr)", "important");
+      shell.style.setProperty("grid-template-columns", `${sidebarWidth} minmax(0,1fr)`, "important");
       shell.style.setProperty("width", "100%", "important");
       shell.style.setProperty("height", "100dvh", "important");
       shell.style.setProperty("margin", "0", "important");
@@ -83,6 +86,10 @@
       toolbar.style.setProperty("box-shadow", "none", "important");
     }
     sidebar.style.setProperty("grid-area", "2 / 1 / 3 / 2", "important");
+    sidebar.style.setProperty("width", sidebarWidth, "important");
+    sidebar.style.setProperty("min-width", sidebarWidth, "important");
+    sidebar.style.setProperty("max-width", sidebarWidth, "important");
+    sidebar.style.setProperty("flex-basis", sidebarWidth, "important");
     sidebar.style.setProperty("align-self", "stretch", "important");
     sidebar.style.setProperty("margin", "0", "important");
     sidebar.style.setProperty("transform", "none", "important");
@@ -90,7 +97,7 @@
     sidebar.style.setProperty("border-right", "0", "important");
     sidebar.style.setProperty("border-radius", "0", "important");
     sidebar.style.setProperty("box-shadow", "none", "important");
-    sidebar.style.setProperty("background", "color-mix(in srgb, var(--accent) 18%, rgba(8,9,12,.62))", "important");
+    sidebar.style.setProperty("background", "color-mix(in srgb, var(--accent) 28%, transparent)", "important");
     sidebar.style.setProperty("backdrop-filter", "blur(18px) saturate(1.3)", "important");
     sidebar.style.setProperty("-webkit-backdrop-filter", "blur(18px) saturate(1.3)", "important");
     const pageInset = shadow.querySelector(".vaulted-page-inset");
@@ -117,7 +124,7 @@
         .vaulted-topnav { border:0!important; border-right:0!important; outline:0!important; box-shadow:none!important; }
         :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav>.vaulted-reactbits-glass-host { display:none!important; }
         :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav,
-        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav { background:color-mix(in srgb,var(--accent) 18%,rgba(8,9,12,.62))!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav { background:color-mix(in srgb,var(--accent) 28%,transparent)!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; }
         :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar,
         :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar { background:color-mix(in srgb,var(--accent) 18%,rgba(8,9,12,.62))!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; box-shadow:none!important; }
         @media(min-width:601px){.vaulted-browser-toolbar .vaulted-urlbar.vaulted-urlbar{left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(420px,38vw)!important;min-width:0!important;max-width:calc(100% - 220px)!important;border-radius:16px!important}}
