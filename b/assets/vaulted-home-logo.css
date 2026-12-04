@@ -2900,9 +2900,8 @@
 /* collapse button: a clean full-width row pinned inside the sidebar */
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell .vaulted-sidebar-collapse.vaulted-sidebar-collapse{left:12px!important;right:auto!important;bottom:12px!important;width:200px!important;height:38px!important;padding:0 12px!important;justify-content:space-between!important;border:1px solid color-mix(in srgb,var(--bright-text) 9%,transparent)!important;border-radius:12px!important;background:#111116!important;color:var(--bright-text)!important;box-shadow:none!important;z-index:30!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell:has(>.vaulted-sidebar-collapsed) .vaulted-sidebar-collapse.vaulted-sidebar-collapse{width:48px!important;left:12px!important;padding:0!important;justify-content:center!important}
-/* rounded 14px top-left corner of the screen, cut out in the frame color */
-:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-page-inset>.relative.flex.min-h-0.flex-1{background:radial-gradient(circle at 14px 14px,transparent 13.5px,rgba(8,9,12,.62) 14.5px) top left/14px 14px no-repeat!important}
-/* the top bar band reaches the top edge of the screen */
-:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar{box-shadow:0 18px 0 0 rgba(8,9,12,.62)!important}
-:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell::after{content:""!important;position:absolute!important;display:block!important;left:224px!important;top:67px!important;width:14px!important;height:14px!important;z-index:60!important;pointer-events:none!important;background:radial-gradient(circle at 14px 14px,transparent 13.5px,rgba(8,9,12,.62) 14.5px)!important}
-:host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell:has(>.vaulted-sidebar-collapsed)::after{left:71px!important}
+/* Let the content viewport clip its own radius; painted corner masks drift out
+   of alignment when the sidebar width or toolbar height changes. */
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-page-inset>.relative.flex.min-h-0.flex-1{border-radius:14px 0 0 0!important;overflow:hidden!important;background:transparent!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar{box-shadow:none!important}
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell::after{content:none!important;display:none!important}
