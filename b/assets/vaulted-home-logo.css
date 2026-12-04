@@ -2842,3 +2842,6 @@ html:root[data-theme="mono"]{--accent:#a45cf2;--accent-2:#a45cf2;--accent-glow:#
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-topnav{border-radius:0!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1{border-radius:14px!important;overflow:hidden!important}
 :host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1>iframe{border-radius:13px!important}
+/* The page is nested in the inset/surface pair, not a direct flex child of the shell. */
+:host(.vaulted-home-active.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-page-inset{min-width:0!important;min-height:0!important;overflow:hidden!important;padding:0!important}
+:host(.vaulted-home-active.vaulted-home-active) .vaulted-page-inset>.relative.flex.min-h-0.flex-1>.vaulted-page-surface{border:0!important;border-radius:14px!important;box-shadow:none!important;overflow:hidden!important}
