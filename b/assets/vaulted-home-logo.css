@@ -2915,3 +2915,8 @@
 /* Keep the greeting crisp and white; the glass wordmark remains the only refractive text. */
 .home-page .home-greeting>.vaulted-greeting-glass-host{display:none!important}
 :host(.vaulted-home-active) .home-page .home-greeting{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:0 2px 10px #000b!important;-webkit-text-stroke:0!important}
+
+/* Clip the screen as one paint layer so backdrop blur cannot bleed into its rounded cutout. */
+:host(.vaulted-home-active) .glass-shell.vaulted-topnav-shell>.vaulted-page-inset{isolation:isolate!important;contain:paint!important;overflow:hidden!important;clip-path:inset(0 round 14px)!important}
+:host(.vaulted-home-active) .vaulted-page-inset>.relative.flex.min-h-0.flex-1{isolation:isolate!important;contain:paint!important;overflow:hidden!important;clip-path:inset(0 round 14px)!important;transform:translateZ(0)!important;backface-visibility:hidden!important}
+:host(.vaulted-home-active) .vaulted-page-inset>.relative.flex.min-h-0.flex-1>.vaulted-page-surface{clip-path:inset(0 round 14px)!important;transform:translateZ(0)!important;backface-visibility:hidden!important}
