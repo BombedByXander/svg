@@ -2903,7 +2903,7 @@ return el("main",{className:"h-full overflow-y-auto bg-(--bg) text-(--bright-tex
 :host(.vaulted-home-active) .vaulted-topnav>.vaulted-sidebar-tabs{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;gap:6px!important;width:100%!important;min-height:0!important;max-height:30vh!important;margin:0!important;padding:0!important;overflow:auto!important}
 :host(.vaulted-home-active) .vaulted-topnav>.vaulted-sidebar-divider{display:block!important;flex:0 0 13px!important;height:13px!important;min-height:13px!important}
 :host(.vaulted-home-active) .vaulted-topnav>.vaulted-nav-item{display:block!important;flex:0 0 auto!important;width:100%!important}
-:host(.vaulted-home-active) .vaulted-topnav>.vaulted-reactbits-glass-host{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;width:100%!important;height:100%!important;opacity:1!important;pointer-events:none!important}
+:host(.vaulted-home-active) .vaulted-topnav>.vaulted-reactbits-glass-host{display:none!important}
 
 :host(.vaulted-home-active) .vaulted-topnav-shell>.relative.flex.min-h-0.flex-1{grid-area:2/2/3/3!important;position:relative!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;overflow:hidden!important}
 :host(.vaulted-home-active) .home-page{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;background:transparent!important}
