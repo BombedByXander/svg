@@ -113,6 +113,10 @@
         .vaulted-sidebar-tab.is-active,.vaulted-sidebar-tab.is-active>button:first-child { border-color:var(--accent)!important; background:color-mix(in srgb,var(--accent) 24%,var(--bg-2-base))!important; box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent)!important; }
         .vaulted-sidebar-heading button { border-color:color-mix(in srgb,var(--accent) 48%,transparent)!important; background:var(--accent)!important; color:#111!important; }
         .vaulted-topnav { border:0!important; border-right:0!important; outline:0!important; box-shadow:none!important; }
+        :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav,
+        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-topnav { background:color-mix(in srgb,var(--accent) 28%,transparent)!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; }
+        :host .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar,
+        :host(.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-browser-toolbar.vaulted-browser-toolbar { background:color-mix(in srgb,var(--accent) 18%,rgba(8,9,12,.62))!important; background-image:none!important; -webkit-backdrop-filter:blur(18px) saturate(1.3)!important; backdrop-filter:blur(18px) saturate(1.3)!important; }
         .vaulted-topnav-shell>.vaulted-home-scene { background:transparent!important; }
         .vaulted-home-scene>vaulted-aurora { display:none!important; }
         .vaulted-page-inset>.relative.flex.min-h-0.flex-1 { background:none!important; }
