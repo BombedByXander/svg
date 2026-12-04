@@ -54,18 +54,7 @@
           }
         }
       };
-      const buildSprites = () => {
-        const refreshShift = Math.random() * 7;
-        sprites = Array.from({ length: 8 }, (_, i) => ({
-          // Evenly distribute the first wave so the aliens are visible at startup.
-          x: width * (i + .5) / 8,
-          y: Math.max(height * .12, 40) + height * (.12 + random() * .38),
-          dir: random() < .5 ? 1 : -1, vx: 34 + random() * 34, scale: 1.2 + random() * .32,
-          type: random() < .5 ? 0 : 1,
-          color: blueShade(202 + i * 12 + refreshShift + Math.random() * 7, 78 + Math.random() * 16, 56 + Math.random() * 12),
-          phase: random() * 10, flap: 1.4 + random() * .9
-        }));
-      };
+      const buildSprites = () => { sprites = []; };
       const resize = () => {
         const box = this.getBoundingClientRect(); width = Math.max(1, box.width); height = Math.max(1, box.height);
         dpr = Math.min(window.devicePixelRatio || 1, 1.35);

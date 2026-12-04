@@ -20,8 +20,9 @@
   ];
   const COLORS = ["#c9b4ff", "#a9c8ff", "#f0a9ca", "#e8a77c", "#8fcbb8", "#e9d38a"];
   let shadow = null;
-  let state = { step: 0, accent: COLORS[0], background: WALLPAPERS[0], backgroundTouched: false, originalBackground: null, engine: "brave" };
+  let state = { step: 0, accent: COLORS[0], background: WALLPAPERS[0], backgroundTouched: false, engine: "brave" };
   let overlay = null;
+  let accentStyleInstalled = false;
 
   // Keep a reference to the app's closed shadow root so its sidebar can inherit the chosen tint.
   const attachShadow = Element.prototype.attachShadow;
@@ -38,19 +39,33 @@
     } catch { return {}; }
   };
 
-  const hexToRgb = (hex) => {
-    const value = /^#[\da-f]{6}$/i.test(hex) ? hex.slice(1) : "c9b4ff";
-    return [0, 2, 4].map((i) => parseInt(value.slice(i, i + 2), 16));
-  };
-
   const tintSidebar = () => {
     if (!shadow) return;
     const sidebar = shadow.querySelector(".vaulted-topnav");
     if (!sidebar) return;
-    const [r, g, b] = hexToRgb(state.accent);
-    sidebar.style.setProperty("background", `rgba(${r}, ${g}, ${b}, .28)`, "important");
+    if (overlay) {
+      shadow.host.style.setProperty("--accent", state.accent, "important");
+      shadow.host.style.setProperty("--accent-2", state.accent, "important");
+      shadow.host.style.setProperty("--accent-glow", `color-mix(in srgb, ${state.accent} 32%, transparent)`, "important");
+    }
+    sidebar.style.setProperty("background", "color-mix(in srgb, var(--accent) 28%, transparent)", "important");
     sidebar.style.setProperty("backdrop-filter", "blur(18px)", "important");
     sidebar.style.setProperty("-webkit-backdrop-filter", "blur(18px)", "important");
+    if (!accentStyleInstalled) {
+      const rules = document.createElement("style");
+      rules.textContent = `
+        :host, :host * { scrollbar-color: color-mix(in srgb,var(--accent) 64%,transparent) transparent; }
+        :host *::-webkit-scrollbar-thumb { background: color-mix(in srgb,var(--accent) 64%,transparent)!important; border-radius:999px!important; }
+        :host *::-webkit-scrollbar-thumb:hover { background:var(--accent)!important; }
+        .vaulted-sidebar-tab.is-active,.vaulted-sidebar-tab.is-active>button:first-child { border-color:var(--accent)!important; background:color-mix(in srgb,var(--accent) 24%,var(--bg-2-base))!important; box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent)!important; }
+        .vaulted-sidebar-heading button { border-color:color-mix(in srgb,var(--accent) 48%,transparent)!important; background:var(--accent)!important; color:#111!important; }
+        .vaulted-sidebar-collapse:hover { border-color:var(--accent)!important; }
+        .vaulted-urlbar:focus-within,#f.searchbar:focus-within,.home-search:focus-within { border-color:var(--accent)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)!important; }
+        .vaulted-browser-toolbar button:hover { color:var(--accent)!important; }
+      `;
+      shadow.append(rules);
+      accentStyleInstalled = true;
+    }
   };
 
   const savePreferences = () => {
@@ -72,7 +87,6 @@
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
     } catch { /* The app will still use the current preview for this session. */ }
-    window.dispatchEvent(new CustomEvent("cherri:settings", { detail: next }));
     tintSidebar();
   };
 
@@ -122,33 +136,39 @@
       if (state.step < 2) { state.step += 1; render(); return; }
       savePreferences();
       try { localStorage.setItem(COMPLETE_KEY, "1"); } catch {}
-      overlay.remove(); overlay = null;
+      location.reload();
     });
   }
 
   function start() {
-    try { if (localStorage.getItem(COMPLETE_KEY)) return; } catch {}
     const current = readSettings();
     state.accent = current.theme === "custom" && /^#[\da-f]{6}$/i.test(current.customTheme?.accent || "")
       ? current.customTheme.accent : COLORS[0];
     state.engine = ENGINES.some((item) => item.id === current.searchEngine) ? current.searchEngine : "brave";
     const savedBackground = current.background?.value || "";
     state.background = WALLPAPERS.find((item) => savedBackground.endsWith(item.file)) || WALLPAPERS[0];
+    const observer = new MutationObserver(() => {
+      if (!shadow?.querySelector(".vaulted-topnav")) return;
+      tintSidebar();
+      observer.disconnect();
+    });
+    const checkRoot = () => {
+      if (!shadow) return false;
+      if (shadow.querySelector(".vaulted-topnav")) { tintSidebar(); return true; }
+      observer.observe(shadow, { subtree: true, childList: true });
+      return false;
+    };
+    if (!checkRoot()) {
+      const timer = setInterval(() => { if (checkRoot()) clearInterval(timer); }, 100);
+      setTimeout(() => { clearInterval(timer); observer.disconnect(); }, 15000);
+    }
+    window.addEventListener("cherri:settings", () => requestAnimationFrame(tintSidebar));
+    try { if (localStorage.getItem(COMPLETE_KEY)) return; } catch {}
     overlay = document.createElement("div");
     overlay.className = "vfr-overlay";
     overlay.addEventListener("keydown", (event) => { if (event.key === "Escape") event.stopPropagation(); });
     document.body.append(overlay);
     render();
-    const observer = new MutationObserver(tintSidebar);
-    const checkRoot = () => { if (shadow) { observer.observe(shadow, { subtree: true, childList: true }); tintSidebar(); return true; } return false; };
-    if (!checkRoot()) {
-      const timer = setInterval(() => { if (checkRoot()) clearInterval(timer); }, 100);
-      setTimeout(() => clearInterval(timer), 15000);
-    }
-    window.addEventListener("cherri:settings", (event) => {
-      if (event.detail?.customTheme?.accent) state.accent = event.detail.customTheme.accent;
-      requestAnimationFrame(tintSidebar);
-    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(start, 450), { once: true });
