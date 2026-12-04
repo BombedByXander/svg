@@ -48,9 +48,58 @@
       shadow.host.style.setProperty("--accent-2", state.accent, "important");
       shadow.host.style.setProperty("--accent-glow", `color-mix(in srgb, ${state.accent} 32%, transparent)`, "important");
     }
+    const shell = shadow.querySelector(".glass-shell.vaulted-topnav-shell");
+    if (shell) {
+      shell.style.setProperty("position", "fixed", "important");
+      shell.style.setProperty("inset", "0", "important");
+      shell.style.setProperty("display", "grid", "important");
+      shell.style.setProperty("grid-template-rows", "55px minmax(0,1fr)", "important");
+      shell.style.setProperty("width", "100%", "important");
+      shell.style.setProperty("height", "100dvh", "important");
+      shell.style.setProperty("margin", "0", "important");
+      shell.style.setProperty("padding", "0", "important");
+      shell.style.setProperty("gap", "0", "important");
+      shell.style.setProperty("border-radius", "14px", "important");
+      shell.style.setProperty("overflow", "hidden", "important");
+      shell.style.setProperty("box-sizing", "border-box", "important");
+      shell.style.setProperty("background", "transparent", "important");
+    }
+    const toolbar = shadow.querySelector(".vaulted-browser-toolbar");
+    if (toolbar) {
+      toolbar.style.setProperty("grid-area", "1 / 1 / 2 / 3", "important");
+      toolbar.style.setProperty("height", "55px", "important");
+      toolbar.style.setProperty("min-height", "55px", "important");
+      toolbar.style.setProperty("max-height", "55px", "important");
+      toolbar.style.setProperty("margin", "0", "important");
+      toolbar.style.setProperty("top", "0", "important");
+      toolbar.style.setProperty("transform", "none", "important");
+      toolbar.style.setProperty("border-radius", "0", "important");
+      toolbar.style.setProperty("box-shadow", "none", "important");
+    }
+    sidebar.style.setProperty("grid-area", "2 / 1 / 3 / 2", "important");
+    sidebar.style.setProperty("align-self", "stretch", "important");
+    sidebar.style.setProperty("margin", "0", "important");
+    sidebar.style.setProperty("transform", "none", "important");
+    sidebar.style.setProperty("border", "0", "important");
+    sidebar.style.setProperty("border-right", "0", "important");
+    sidebar.style.setProperty("border-radius", "0", "important");
+    sidebar.style.setProperty("box-shadow", "none", "important");
     sidebar.style.setProperty("background", "color-mix(in srgb, var(--accent) 28%, transparent)", "important");
     sidebar.style.setProperty("backdrop-filter", "blur(18px)", "important");
     sidebar.style.setProperty("-webkit-backdrop-filter", "blur(18px)", "important");
+    const pageInset = shadow.querySelector(".vaulted-page-inset");
+    if (pageInset) {
+      pageInset.style.setProperty("grid-area", "2 / 2 / 3 / 3", "important");
+      pageInset.style.setProperty("margin", "0", "important");
+      pageInset.style.setProperty("min-width", "0", "important");
+      pageInset.style.setProperty("min-height", "0", "important");
+    }
+    const scene = shadow.querySelector(".vaulted-home-scene");
+    if (scene) {
+      scene.style.setProperty("background", "transparent", "important");
+      const arcade = scene.querySelector("vaulted-aurora");
+      if (arcade) arcade.style.setProperty("display", "none", "important");
+    }
     if (!accentStyleInstalled) {
       const rules = document.createElement("style");
       rules.textContent = `
@@ -59,6 +108,11 @@
         :host *::-webkit-scrollbar-thumb:hover { background:var(--accent)!important; }
         .vaulted-sidebar-tab.is-active,.vaulted-sidebar-tab.is-active>button:first-child { border-color:var(--accent)!important; background:color-mix(in srgb,var(--accent) 24%,var(--bg-2-base))!important; box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent)!important; }
         .vaulted-sidebar-heading button { border-color:color-mix(in srgb,var(--accent) 48%,transparent)!important; background:var(--accent)!important; color:#111!important; }
+        .vaulted-topnav { border:0!important; border-right:0!important; outline:0!important; box-shadow:none!important; }
+        .vaulted-topnav-shell>.vaulted-home-scene { background:transparent!important; }
+        .vaulted-home-scene>vaulted-aurora { display:none!important; }
+        .vaulted-page-inset>.relative.flex.min-h-0.flex-1 { background:none!important; }
+        .vaulted-topnav-shell::after { content:none!important; display:none!important; }
         .vaulted-sidebar-collapse:hover { border-color:var(--accent)!important; }
         .vaulted-urlbar:focus-within,#f.searchbar:focus-within,.home-search:focus-within { border-color:var(--accent)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)!important; }
         .vaulted-browser-toolbar button:hover { color:var(--accent)!important; }
